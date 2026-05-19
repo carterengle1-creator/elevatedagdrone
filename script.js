@@ -1,3 +1,14 @@
+/*
+  Elevated Ag site behavior + CMS content loading.
+
+  How the CMS works:
+  - The locked layout lives in index.html + styles.css.
+  - Editable copy and image paths live in /content/site.json.
+  - Decap CMS updates that JSON file through /admin.
+  - This script fetches /content/site.json and safely hydrates the existing design
+    without exposing layout, colors, spacing, or animation controls to the editor.
+*/
+
 const siteHeader = document.querySelector(".site-header");
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
@@ -12,6 +23,264 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 window.requestAnimationFrame(() => {
   document.body.classList.add("page-loaded");
 });
+
+const setText = (selector, value) => {
+  const element = document.querySelector(selector);
+  if (element && typeof value === "string" && value.trim()) {
+    element.textContent = value;
+  }
+};
+
+const setTextAll = (selector, value) => {
+  if (typeof value !== "string" || !value.trim()) {
+    return;
+  }
+
+  document.querySelectorAll(selector).forEach((element) => {
+    element.textContent = value;
+  });
+};
+
+const setImage = (element, imagePath, altText) => {
+  if (!element || !imagePath) {
+    return;
+  }
+
+  element.src = imagePath;
+
+  if (altText) {
+    element.alt = altText;
+  }
+};
+
+const phoneToTel = (phoneNumber) => {
+  const digits = String(phoneNumber || "").replace(/\D/g, "");
+
+  if (!digits) {
+    return "";
+  }
+
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return `tel:+${digits}`;
+  }
+
+  if (digits.length === 10) {
+    return `tel:+1${digits}`;
+  }
+
+  return `tel:+${digits}`;
+};
+
+const applyContactLinks = (contact) => {
+  if (!contact) {
+    return;
+  }
+
+  const emailHref = contact.email ? `mailto:${contact.email}` : "";
+  const carterHref = phoneToTel(contact.carterPhone);
+  const johnHref = phoneToTel(contact.johnPhone);
+
+  document.querySelectorAll("[data-email-link]").forEach((link) => {
+    if (emailHref) {
+      link.setAttribute("href", emailHref);
+    }
+  });
+
+  setTextAll("[data-email-text]", contact.email);
+
+  document.querySelectorAll("[data-carter-phone-link]").forEach((link) => {
+    if (carterHref) {
+      link.setAttribute("href", carterHref);
+    }
+  });
+
+  setTextAll("[data-carter-phone-text]", contact.carterPhone);
+
+  document.querySelectorAll("[data-john-phone-link]").forEach((link) => {
+    if (johnHref) {
+      link.setAttribute("href", johnHref);
+    }
+  });
+
+  setTextAll("[data-john-phone-text]", contact.johnPhone);
+
+  document.querySelectorAll("[data-instagram-link]").forEach((link) => {
+    if (contact.instagramUrl) {
+      link.setAttribute("href", contact.instagramUrl);
+    }
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener noreferrer");
+  });
+
+  setTextAll("[data-instagram-handle]", contact.instagramHandle);
+  setTextAll("[data-instagram-follow]", `Follow ${contact.instagramHandle || "@elevated_ag"}`);
+};
+
+const applySeo = (seo, fallbackOgImage) => {
+  if (!seo) {
+    return;
+  }
+
+  if (seo.title) {
+    document.title = seo.title;
+  }
+
+  const descriptionMeta = document.querySelector("#meta-description");
+  const ogTitleMeta = document.querySelector("#og-title");
+  const ogDescriptionMeta = document.querySelector("#og-description");
+  const ogImageMeta = document.querySelector("#og-image");
+
+  if (descriptionMeta && seo.description) {
+    descriptionMeta.setAttribute("content", seo.description);
+  }
+
+  if (ogTitleMeta && seo.title) {
+    ogTitleMeta.setAttribute("content", seo.title);
+  }
+
+  if (ogDescriptionMeta && seo.description) {
+    ogDescriptionMeta.setAttribute("content", seo.description);
+  }
+
+  if (ogImageMeta) {
+    ogImageMeta.setAttribute("content", seo.ogImage || fallbackOgImage || ogImageMeta.content);
+  }
+};
+
+const applySchema = (content) => {
+  const schemaScript = document.querySelector("#localbusiness-schema");
+  if (!schemaScript) {
+    return;
+  }
+
+  try {
+    const schema = JSON.parse(schemaScript.textContent);
+    const { seo, contact, gallery } = content;
+
+    if (seo?.description) {
+      schema.description = seo.description;
+    }
+
+    if (contact?.email) {
+      schema.email = contact.email;
+    }
+
+    if (contact?.carterPhone) {
+      schema.telephone = phoneToTel(contact.carterPhone).replace("tel:", "");
+      if (schema.contactPoint?.[0]) {
+        schema.contactPoint[0].telephone = phoneToTel(contact.carterPhone).replace("tel:", "");
+        schema.contactPoint[0].email = contact.email;
+      }
+    }
+
+    if (contact?.johnPhone && schema.contactPoint?.[1]) {
+      schema.contactPoint[1].telephone = phoneToTel(contact.johnPhone).replace("tel:", "");
+      schema.contactPoint[1].email = contact.email;
+    }
+
+    if (contact?.instagramUrl) {
+      schema.sameAs = [contact.instagramUrl];
+    }
+
+    if (seo?.ogImage || gallery?.items?.[0]?.image) {
+      schema.image = seo?.ogImage || gallery.items[0].image;
+    }
+
+    schemaScript.textContent = JSON.stringify(schema, null, 2);
+  } catch (error) {
+    console.warn("Elevated Ag schema update skipped:", error);
+  }
+};
+
+const applyContent = (content) => {
+  if (!content) {
+    return;
+  }
+
+  applySeo(content.seo, content.gallery?.items?.[0]?.image);
+
+  setText("#hero-eyebrow", content.hero?.eyebrow);
+  setText("#hero-headline", content.hero?.headline);
+  setText("#hero-subheadline", content.hero?.subheadline);
+  setText("#hero-trust-line", content.hero?.trustLine);
+
+  setText("#services-heading", content.services?.heading);
+  setText("#services-intro", content.services?.intro);
+
+  document.querySelectorAll("[data-service-index]").forEach((card) => {
+    const item = content.services?.items?.[Number(card.dataset.serviceIndex)];
+    if (!item) {
+      return;
+    }
+
+    setImage(
+      card.querySelector(".service-image"),
+      item.image,
+      `${item.title || "Elevated Ag service"} in the field`
+    );
+    setText(`[data-service-index="${card.dataset.serviceIndex}"] .service-title`, item.title);
+    setText(
+      `[data-service-index="${card.dataset.serviceIndex}"] .service-description`,
+      item.description
+    );
+  });
+
+  setText("#about-heading", content.about?.heading);
+  document.querySelectorAll("[data-about-paragraph]").forEach((paragraph) => {
+    const text = content.about?.paragraphs?.[Number(paragraph.dataset.aboutParagraph)];
+    if (text) {
+      paragraph.textContent = text;
+    }
+  });
+
+  document.querySelectorAll("[data-gallery-index]").forEach((figure) => {
+    const item = content.gallery?.items?.[Number(figure.dataset.galleryIndex)];
+    if (!item) {
+      return;
+    }
+
+    const image = figure.querySelector("img");
+    const caption = figure.querySelector(".gallery-caption");
+
+    setImage(image, item.image, item.caption || image?.alt);
+    if (caption && item.caption) {
+      caption.textContent = item.caption;
+    }
+  });
+
+  document.querySelectorAll("[data-process-index]").forEach((card) => {
+    const step = content.process?.steps?.[Number(card.dataset.processIndex)];
+    if (!step) {
+      return;
+    }
+
+    setText(`[data-process-index="${card.dataset.processIndex}"] .process-title`, step.title);
+    setText(
+      `[data-process-index="${card.dataset.processIndex}"] .process-description`,
+      step.description
+    );
+  });
+
+  setText("#service-area-copy", content.serviceArea?.copy);
+  applyContactLinks(content.contact);
+  applySchema(content);
+};
+
+const loadCmsContent = async () => {
+  try {
+    const response = await fetch("content/site.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Failed to load content: ${response.status}`);
+    }
+
+    const content = await response.json();
+    applyContent(content);
+  } catch (error) {
+    console.warn("Elevated Ag is using fallback content because site.json could not be loaded.", error);
+  }
+};
+
+loadCmsContent();
 
 const syncHeaderState = () => {
   if (!siteHeader) {

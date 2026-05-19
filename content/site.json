@@ -1,0 +1,126 @@
+{
+  "seo": {
+    "title": "Elevated Ag | Agriculture Drone Spraying in Auburn, Alabama",
+    "description": "Elevated Ag provides drone-based chemical application for forestry, pasture, and row-crop land, along with thermal deer recovery and deer population surveys across Alabama and the Southeast.",
+    "ogImage": "images/elevated-ag-3.jpg"
+  },
+  "hero": {
+    "eyebrow": "Auburn, Alabama Drone Services",
+    "headline": "Precision Drone Spraying for Forestry, Pasture, and Row-Crop Land",
+    "subheadline": "Auburn-based drone application and land management services for farmers, timber owners, hunting properties, and rural landowners across Alabama and the Southeast.",
+    "trustLine": "Auburn, Alabama | Serving Alabama and the Southeast"
+  },
+  "services": {
+    "heading": "Drone Services Built for Working Landowners",
+    "intro": "From forestry tracts and pastureland to crop ground and hunting properties, Elevated Ag offers practical drone support for real field conditions across Alabama and the Southeast.",
+    "items": [
+      {
+        "title": "Forestry Spraying",
+        "description": "Field-ready application for timber stands, replanting areas, and forestry tracts where traditional equipment may be limited.",
+        "image": "images/elevated-ag-6.jpg"
+      },
+      {
+        "title": "Pasture Spraying",
+        "description": "Efficient coverage for pastureland needing weed control, brush treatment, and practical support for hard-to-access acreage.",
+        "image": "images/elevated-ag-9.jpg"
+      },
+      {
+        "title": "Row-Crop Spraying",
+        "description": "Timely, targeted drone application support for row-crop operations that need flexible coverage during critical treatment windows.",
+        "image": "images/elevated-ag-4.jpg"
+      },
+      {
+        "title": "Thermal Deer Recovery",
+        "description": "Thermal support during dormant months to help hunters and landowners locate deer more effectively and responsibly.",
+        "image": "images/elevated-ag-8.jpg"
+      },
+      {
+        "title": "Deer Population Surveys",
+        "description": "Thermal surveys for hunting properties and land managers who need a clearer read on deer activity and herd presence.",
+        "image": "images/elevated-ag-7.jpg"
+      }
+    ]
+  },
+  "about": {
+    "heading": "Auburn-Based. Agriculture-Focused. Built for the Southeast.",
+    "paragraphs": [
+      "Elevated Ag was founded in Auburn, Alabama by John Hixon and Carter Engle to serve farmers, timber owners, hunting property managers, and rural landowners through practical drone application services.",
+      "With experience shaped by Alabama Extension, SkyTech Drones, and Hinterland Drones, Elevated Ag brings modern drone technology to real agricultural and forestry needs across Alabama and the Southeast.",
+      "Built on hard work, stewardship, faith, and respect for the land, Elevated Ag exists to help landowners manage acreage with more precision, access, and efficiency."
+    ]
+  },
+  "gallery": {
+    "items": [
+      {
+        "image": "images/elevated-ag-5.jpg",
+        "caption": "Drone application in progress"
+      },
+      {
+        "image": "images/elevated-ag-4.jpg",
+        "caption": "Field-ready spray operations"
+      },
+      {
+        "image": "images/elevated-ag-3.jpg",
+        "caption": "Wide field and trailer setup"
+      },
+      {
+        "image": "images/elevated-ag-1.jpg",
+        "caption": "Founders and drone setup"
+      },
+      {
+        "image": "images/elevated-ag-2.jpg",
+        "caption": "Founders with field rig"
+      },
+      {
+        "image": "images/elevated-ag-6.jpg",
+        "caption": "Forestry edge operations"
+      },
+      {
+        "image": "images/elevated-ag-7.jpg",
+        "caption": "Aerial field support"
+      },
+      {
+        "image": "images/elevated-ag-8.jpg",
+        "caption": "Pasture and tree line support"
+      },
+      {
+        "image": "images/elevated-ag-9.jpg",
+        "caption": "Drone support on ag land"
+      },
+      {
+        "image": "images/elevated-ag-10.jpg",
+        "caption": "Founders in the field"
+      }
+    ]
+  },
+  "process": {
+    "steps": [
+      {
+        "title": "Tell Us About Your Land",
+        "description": "Submit your acreage, location, crop or land type, and what you need treated."
+      },
+      {
+        "title": "We Review the Job",
+        "description": "Our team reviews access, acreage, terrain, timing, and application needs."
+      },
+      {
+        "title": "Get a Clear Quote",
+        "description": "We provide a straightforward quote based on the scope of work."
+      },
+      {
+        "title": "We Get to Work",
+        "description": "Elevated Ag completes the application safely, efficiently, and professionally."
+      }
+    ]
+  },
+  "serviceArea": {
+    "copy": "Based in Auburn, Alabama, Elevated Ag serves landowners, farmers, forestry operators, and hunting property managers across Alabama and the surrounding Southeast region."
+  },
+  "contact": {
+    "email": "elevatedag2@gmail.com",
+    "carterPhone": "(205) 332-2810",
+    "johnPhone": "(334) 333-7463",
+    "instagramUrl": "https://www.instagram.com/elevated_ag/",
+    "instagramHandle": "@elevated_ag"
+  }
+}

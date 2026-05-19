@@ -720,6 +720,21 @@ h3 {
   transition: transform 280ms var(--ease-premium);
 }
 
+.gallery-caption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.9rem;
+  margin: 0;
+  color: #f7f3ea;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.94;
+  z-index: 1;
+  text-shadow: 0 1px 10px rgba(10, 16, 13, 0.4);
+}
+
 .featured-card {
   min-height: 300px;
 }

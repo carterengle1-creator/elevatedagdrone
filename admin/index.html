@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Elevated Ag Content Manager</title>
+    <!--
+      Decap CMS admin entry point.
+
+      Netlify setup notes:
+      1. Enable Netlify Identity for this site.
+      2. Enable Git Gateway in Netlify Identity settings.
+      3. Invite the client from Netlify Identity > Invite users.
+      4. The client can then log in at /admin/ and edit only the fields exposed in admin/config.yml.
+    -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </head>
+  <body>
+    <!-- Decap CMS loads from the CDN and reads admin/config.yml automatically. -->
+    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  </body>
+</html>

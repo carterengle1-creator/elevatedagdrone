@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Elevated Ag | Agriculture Drone Spraying in Auburn, Alabama</title>
+    <title id="meta-title">Elevated Ag | Agriculture Drone Spraying in Auburn, Alabama</title>
     <meta
+      id="meta-description"
       name="description"
       content="Elevated Ag provides drone-based chemical application for forestry, pasture, and row-crop land, along with thermal deer recovery and deer population surveys across Alabama and the Southeast."
     />
@@ -13,17 +14,22 @@
       content="agriculture drone spraying Alabama, drone chemical application Alabama, forestry spraying Alabama, pasture spraying Alabama, row crop drone spraying, Auburn Alabama drone services, thermal deer recovery Alabama, deer population surveys Alabama"
     />
     <meta name="theme-color" content="#183225" />
-    <meta property="og:title" content="Elevated Ag | Agriculture Drone Spraying in Auburn, Alabama" />
     <meta
+      id="og-title"
+      property="og:title"
+      content="Elevated Ag | Agriculture Drone Spraying in Auburn, Alabama"
+    />
+    <meta
+      id="og-description"
       property="og:description"
       content="Precision drone spraying and thermal land services for forestry, pasture, row-crop, and hunting properties across Alabama and the Southeast."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="images/elevated-ag-3.jpg" />
+    <meta id="og-image" property="og:image" content="images/elevated-ag-3.jpg" />
     <link rel="icon" type="image/png" href="images/elevated-ag-logo.png" />
     <link rel="preload" as="image" href="images/elevated-ag-3.jpg" />
     <link rel="stylesheet" href="styles.css" />
-    <script type="application/ld+json">
+    <script id="localbusiness-schema" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
@@ -97,7 +103,7 @@
           <a href="#about">About</a>
           <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
-          <a class="button button-outline nav-call" href="tel:+12053322810">Call Us</a>
+          <a class="button button-outline nav-call" data-carter-phone-link href="tel:+12053322810">Call Us</a>
           <a class="button button-primary nav-cta" href="#contact">Request a Quote</a>
         </nav>
       </div>
@@ -113,20 +119,25 @@
         </div>
         <div class="hero-overlay"></div>
         <div class="container hero-content">
+          <!-- CMS content is loaded from /content/site.json in script.js.
+               The text below remains as a safe fallback so the public site still works
+               even if the JSON file is unavailable. -->
           <div class="hero-panel">
-            <p class="eyebrow hero-reveal hero-delay-1">Auburn, Alabama Drone Services</p>
-            <h1 class="hero-reveal hero-delay-2">
+            <p id="hero-eyebrow" class="eyebrow hero-reveal hero-delay-1">
+              Auburn, Alabama Drone Services
+            </p>
+            <h1 id="hero-headline" class="hero-reveal hero-delay-2">
               Precision Drone Spraying for Forestry, Pasture, and Row-Crop Land
             </h1>
-            <p class="hero-copy hero-reveal hero-delay-3">
+            <p id="hero-subheadline" class="hero-copy hero-reveal hero-delay-3">
               Auburn-based drone application and land management services for farmers, timber
               owners, hunting properties, and rural landowners across Alabama and the Southeast.
             </p>
             <div class="hero-actions hero-reveal hero-delay-4">
               <a class="button button-primary" href="#contact">Request a Quote</a>
-              <a class="button button-secondary" href="tel:+12053322810">Call Us</a>
+              <a class="button button-secondary" data-carter-phone-link href="tel:+12053322810">Call Us</a>
             </div>
-            <p class="trust-line hero-reveal hero-delay-5">
+            <p id="hero-trust-line" class="trust-line hero-reveal hero-delay-5">
               Auburn, Alabama | Serving Alabama and the Southeast
             </p>
           </div>
@@ -179,8 +190,8 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow">Services</p>
-            <h2>Drone Services Built for Working Landowners</h2>
-            <p>
+            <h2 id="services-heading">Drone Services Built for Working Landowners</h2>
+            <p id="services-intro">
               From forestry tracts and pastureland to crop ground and hunting properties, Elevated
               Ag offers practical drone support for real field conditions across Alabama and the
               Southeast.
@@ -188,15 +199,16 @@
           </div>
 
           <div class="services-grid">
-            <article class="service-card reveal reveal-delay-1">
+            <article class="service-card reveal reveal-delay-1" data-service-index="0">
               <img
+                class="service-image"
                 src="images/elevated-ag-6.jpg"
                 alt="Aerial view of Elevated Ag spray trailer staged beside Alabama timberland"
                 loading="lazy"
               />
               <div class="service-card-content">
-                <h3>Forestry Spraying</h3>
-                <p>
+                <h3 class="service-title">Forestry Spraying</h3>
+                <p class="service-description">
                   Field-ready application for timber stands, replanting areas, and forestry tracts
                   where traditional equipment may be limited.
                 </p>
@@ -204,15 +216,16 @@
               </div>
             </article>
 
-            <article class="service-card reveal reveal-delay-2">
+            <article class="service-card reveal reveal-delay-2" data-service-index="1">
               <img
+                class="service-image"
                 src="images/elevated-ag-9.jpg"
                 alt="Elevated Ag field setup for pasture spraying in grassy rural acreage"
                 loading="lazy"
               />
               <div class="service-card-content">
-                <h3>Pasture Spraying</h3>
-                <p>
+                <h3 class="service-title">Pasture Spraying</h3>
+                <p class="service-description">
                   Efficient coverage for pastureland needing weed control, brush treatment, and
                   practical support for hard-to-access acreage.
                 </p>
@@ -220,15 +233,16 @@
               </div>
             </article>
 
-            <article class="service-card reveal reveal-delay-3">
+            <article class="service-card reveal reveal-delay-3" data-service-index="2">
               <img
+                class="service-image"
                 src="images/elevated-ag-4.jpg"
                 alt="Agriculture spray drone positioned in front of the Elevated Ag founders"
                 loading="lazy"
               />
               <div class="service-card-content">
-                <h3>Row-Crop Spraying</h3>
-                <p>
+                <h3 class="service-title">Row-Crop Spraying</h3>
+                <p class="service-description">
                   Timely, targeted drone application support for row-crop operations that need
                   flexible coverage during critical treatment windows.
                 </p>
@@ -236,15 +250,16 @@
               </div>
             </article>
 
-            <article class="service-card reveal reveal-delay-1">
+            <article class="service-card reveal reveal-delay-1" data-service-index="3">
               <img
+                class="service-image"
                 src="images/elevated-ag-8.jpg"
                 alt="Elevated Ag aerial perspective over open land and access roads"
                 loading="lazy"
               />
               <div class="service-card-content">
-                <h3>Thermal Deer Recovery</h3>
-                <p>
+                <h3 class="service-title">Thermal Deer Recovery</h3>
+                <p class="service-description">
                   Thermal support during dormant months to help hunters and landowners locate deer
                   more effectively and responsibly.
                 </p>
@@ -253,15 +268,16 @@
               </div>
             </article>
 
-            <article class="service-card reveal reveal-delay-2">
+            <article class="service-card reveal reveal-delay-2" data-service-index="4">
               <img
+                class="service-image"
                 src="images/elevated-ag-7.jpg"
                 alt="Elevated Ag trailer and spray drone setup in an Alabama field for land survey work"
                 loading="lazy"
               />
               <div class="service-card-content">
-                <h3>Deer Population Surveys</h3>
-                <p>
+                <h3 class="service-title">Deer Population Surveys</h3>
+                <p class="service-description">
                   Thermal surveys for hunting properties and land managers who need a clearer read
                   on deer activity and herd presence.
                 </p>
@@ -317,18 +333,18 @@
           </div>
           <div class="about-copy reveal reveal-delay-2">
             <p class="eyebrow">About Elevated Ag</p>
-            <h2>Auburn-Based. Agriculture-Focused. Built for the Southeast.</h2>
-            <p>
+            <h2 id="about-heading">Auburn-Based. Agriculture-Focused. Built for the Southeast.</h2>
+            <p data-about-paragraph="0">
               Elevated Ag was founded in Auburn, Alabama by John Hixon and Carter Engle to serve
               farmers, timber owners, hunting property managers, and rural landowners through
               practical drone application services.
             </p>
-            <p>
+            <p data-about-paragraph="1">
               With experience shaped by Alabama Extension, SkyTech Drones, and Hinterland Drones,
               Elevated Ag brings modern drone technology to real agricultural and forestry needs
               across Alabama and the Southeast.
             </p>
-            <p>
+            <p data-about-paragraph="2">
               Built on hard work, stewardship, faith, and respect for the land, Elevated Ag exists
               to help landowners manage acreage with more precision, access, and efficiency.
             </p>
@@ -366,38 +382,48 @@
           </div>
 
           <div class="gallery-featured">
-            <figure class="gallery-card featured-card reveal reveal-delay-1">
+            <figure class="gallery-card featured-card reveal reveal-delay-1" data-gallery-index="0">
               <img src="images/elevated-ag-5.jpg" alt="Elevated Ag drone flying above the founders during field operations in Alabama" loading="lazy" />
+              <figcaption class="gallery-caption">Drone application in progress</figcaption>
             </figure>
-            <figure class="gallery-card featured-card reveal reveal-delay-2">
+            <figure class="gallery-card featured-card reveal reveal-delay-2" data-gallery-index="1">
               <img src="images/elevated-ag-4.jpg" alt="Spray drone in foreground with founders standing behind it" loading="lazy" />
+              <figcaption class="gallery-caption">Field-ready spray operations</figcaption>
             </figure>
-            <figure class="gallery-card featured-card reveal reveal-delay-3">
+            <figure class="gallery-card featured-card reveal reveal-delay-3" data-gallery-index="2">
               <img src="images/elevated-ag-3.jpg" alt="Wide-angle view of Elevated Ag drone setup in open field" loading="lazy" />
+              <figcaption class="gallery-caption">Wide field and trailer setup</figcaption>
             </figure>
           </div>
 
           <div class="gallery-grid">
-            <figure class="gallery-card reveal reveal-delay-1">
+            <figure class="gallery-card reveal reveal-delay-1" data-gallery-index="3">
               <img src="images/elevated-ag-1.jpg" alt="Drone spraying founders portrait beside field trailer" loading="lazy" />
+              <figcaption class="gallery-caption">Founders and drone setup</figcaption>
             </figure>
-            <figure class="gallery-card reveal reveal-delay-2">
+            <figure class="gallery-card reveal reveal-delay-2" data-gallery-index="4">
               <img src="images/elevated-ag-2.jpg" alt="Founders of Elevated Ag with field rig and tank setup" loading="lazy" />
+              <figcaption class="gallery-caption">Founders with field rig</figcaption>
             </figure>
-            <figure class="gallery-card reveal reveal-delay-3">
+            <figure class="gallery-card reveal reveal-delay-3" data-gallery-index="5">
               <img src="images/elevated-ag-6.jpg" alt="Aerial view of Elevated Ag trailer near forestry edge" loading="lazy" />
+              <figcaption class="gallery-caption">Forestry edge operations</figcaption>
             </figure>
-            <figure class="gallery-card reveal reveal-delay-1">
+            <figure class="gallery-card reveal reveal-delay-1" data-gallery-index="6">
               <img src="images/elevated-ag-7.jpg" alt="Aerial field shot of Elevated Ag equipment and operators" loading="lazy" />
+              <figcaption class="gallery-caption">Aerial field support</figcaption>
             </figure>
-            <figure class="gallery-card reveal reveal-delay-2">
+            <figure class="gallery-card reveal reveal-delay-2" data-gallery-index="7">
               <img src="images/elevated-ag-8.jpg" alt="Elevated Ag service trailer staged near Alabama pasture and tree line" loading="lazy" />
+              <figcaption class="gallery-caption">Pasture and tree line support</figcaption>
             </figure>
-            <figure class="gallery-card reveal reveal-delay-3">
+            <figure class="gallery-card reveal reveal-delay-3" data-gallery-index="8">
               <img src="images/elevated-ag-9.jpg" alt="Drone and trailer positioned for spraying support on agricultural land" loading="lazy" />
+              <figcaption class="gallery-caption">Drone support on ag land</figcaption>
             </figure>
-            <figure class="gallery-card reveal reveal-delay-1">
+            <figure class="gallery-card reveal reveal-delay-1" data-gallery-index="9">
               <img src="images/elevated-ag-10.jpg" alt="Elevated Ag founders portrait in front of field trailer and equipment" loading="lazy" />
+              <figcaption class="gallery-caption">Founders in the field</figcaption>
             </figure>
           </div>
 
@@ -411,6 +437,8 @@
               </p>
             </div>
             <a
+              data-instagram-link
+              data-instagram-follow
               class="button button-outline"
               href="https://www.instagram.com/elevated_ag/"
               target="_blank"
@@ -430,25 +458,25 @@
           </div>
 
           <div class="process-grid">
-            <article class="process-card reveal reveal-delay-1">
+            <article class="process-card reveal reveal-delay-1" data-process-index="0">
               <span>01</span>
-              <h3>Tell Us About Your Land</h3>
-              <p>Submit your acreage, location, crop or land type, and what you need treated.</p>
+              <h3 class="process-title">Tell Us About Your Land</h3>
+              <p class="process-description">Submit your acreage, location, crop or land type, and what you need treated.</p>
             </article>
-            <article class="process-card reveal reveal-delay-2">
+            <article class="process-card reveal reveal-delay-2" data-process-index="1">
               <span>02</span>
-              <h3>We Review the Job</h3>
-              <p>Our team reviews access, acreage, terrain, timing, and application needs.</p>
+              <h3 class="process-title">We Review the Job</h3>
+              <p class="process-description">Our team reviews access, acreage, terrain, timing, and application needs.</p>
             </article>
-            <article class="process-card reveal reveal-delay-3">
+            <article class="process-card reveal reveal-delay-3" data-process-index="2">
               <span>03</span>
-              <h3>Get a Clear Quote</h3>
-              <p>We provide a straightforward quote based on the scope of work.</p>
+              <h3 class="process-title">Get a Clear Quote</h3>
+              <p class="process-description">We provide a straightforward quote based on the scope of work.</p>
             </article>
-            <article class="process-card reveal reveal-delay-1">
+            <article class="process-card reveal reveal-delay-1" data-process-index="3">
               <span>04</span>
-              <h3>We Get to Work</h3>
-              <p>Elevated Ag completes the application safely, efficiently, and professionally.</p>
+              <h3 class="process-title">We Get to Work</h3>
+              <p class="process-description">Elevated Ag completes the application safely, efficiently, and professionally.</p>
             </article>
           </div>
         </div>
@@ -459,7 +487,7 @@
           <div class="reveal reveal-delay-1">
             <p class="eyebrow">Service Area</p>
             <h2>Serving Alabama and the Southeast</h2>
-            <p>
+            <p id="service-area-copy">
               Based in Auburn, Alabama, Elevated Ag serves landowners, farmers, forestry operators,
               and hunting property managers across Alabama and the surrounding Southeast region.
             </p>
@@ -494,22 +522,22 @@
               </p>
 
               <div class="quote-quick-actions">
-                <a class="button button-secondary" href="tel:+12053322810">Call Carter</a>
-                <a class="button button-outline" href="mailto:elevatedag2@gmail.com">Email Us</a>
+                <a class="button button-secondary" data-carter-phone-link href="tel:+12053322810">Call Carter</a>
+                <a class="button button-outline" data-email-link href="mailto:elevatedag2@gmail.com">Email Us</a>
               </div>
 
               <div class="contact-cards">
                 <div class="reveal reveal-delay-1">
                   <strong>Email</strong>
-                  <p><a href="mailto:elevatedag2@gmail.com">elevatedag2@gmail.com</a></p>
+                  <p><a data-email-link data-email-text href="mailto:elevatedag2@gmail.com">elevatedag2@gmail.com</a></p>
                 </div>
                 <div class="reveal reveal-delay-2">
                   <strong>Carter</strong>
-                  <p><a href="tel:+12053322810">+1 (205) 332-2810</a></p>
+                  <p><a data-carter-phone-link data-carter-phone-text href="tel:+12053322810">(205) 332-2810</a></p>
                 </div>
                 <div class="reveal reveal-delay-3">
                   <strong>John</strong>
-                  <p><a href="tel:+13343337463">(334) 333-7463</a></p>
+                  <p><a data-john-phone-link data-john-phone-text href="tel:+13343337463">(334) 333-7463</a></p>
                 </div>
                 <div class="reveal reveal-delay-1">
                   <strong>Based in</strong>
@@ -523,6 +551,8 @@
                   <strong>Instagram</strong>
                   <p>
                     <a
+                      data-instagram-link
+                      data-instagram-handle
                       href="https://www.instagram.com/elevated_ag/"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -629,11 +659,11 @@
         </div>
         <div class="footer-contact">
           <h3>Contact</h3>
-          <p><span>Email</span><a href="mailto:elevatedag2@gmail.com">elevatedag2@gmail.com</a></p>
-          <p><span>Carter</span><a href="tel:+12053322810">(205) 332-2810</a></p>
-          <p><span>John</span><a href="tel:+13343337463">(334) 333-7463</a></p>
+          <p><span>Email</span><a data-email-link data-email-text href="mailto:elevatedag2@gmail.com">elevatedag2@gmail.com</a></p>
+          <p><span>Carter</span><a data-carter-phone-link data-carter-phone-text href="tel:+12053322810">(205) 332-2810</a></p>
+          <p><span>John</span><a data-john-phone-link data-john-phone-text href="tel:+13343337463">(334) 333-7463</a></p>
           <p><span>Instagram</span>
-            <a href="https://www.instagram.com/elevated_ag/" target="_blank" rel="noopener noreferrer">
+            <a data-instagram-link data-instagram-handle href="https://www.instagram.com/elevated_ag/" target="_blank" rel="noopener noreferrer">
               @elevated_ag
             </a>
           </p>
@@ -642,7 +672,7 @@
       </div>
     </footer>
 
-    <a class="mobile-call-cta" href="tel:+12053322810" aria-label="Call Elevated Ag">
+    <a class="mobile-call-cta" data-carter-phone-link href="tel:+12053322810" aria-label="Call Elevated Ag">
       Call Elevated Ag
     </a>
 

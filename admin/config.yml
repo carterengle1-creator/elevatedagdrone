@@ -1,0 +1,120 @@
+# Elevated Ag Decap CMS configuration.
+# This CMS is intentionally limited to approved content fields only.
+# Editors can update copy, image paths, and contact details, but they cannot
+# change layout, spacing, colors, CSS, JavaScript behavior, or component structure.
+#
+# Netlify setup:
+# 1. Enable Netlify Identity for the site.
+# 2. Enable Git Gateway.
+# 3. Invite the client as an editor from the Netlify Identity panel.
+# 4. If using invite-only access, make sure invite/login emails point to /admin/.
+
+backend:
+  name: git-gateway
+  branch: main
+
+publish_mode: editorial_workflow
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site"
+    label: "Site Content"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: "site"
+        label: "Website Content"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - label: "SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "SEO Title", name: "title", widget: "string" }
+              - { label: "Meta Description", name: "description", widget: "text" }
+              - { label: "Open Graph Image", name: "ogImage", widget: "image", required: false }
+
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Headline", name: "headline", widget: "string" }
+              - { label: "Subheadline", name: "subheadline", widget: "text" }
+              - { label: "Trust Line", name: "trustLine", widget: "string" }
+
+          - label: "Services"
+            name: "services"
+            widget: "object"
+            fields:
+              - { label: "Section Heading", name: "heading", widget: "string" }
+              - { label: "Section Intro", name: "intro", widget: "text" }
+              - label: "Service Cards"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                min: 5
+                max: 5
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Image", name: "image", widget: "image" }
+
+          - label: "About"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                min: 3
+                max: 3
+                field: { label: "Paragraph", name: "paragraph", widget: "text" }
+
+          - label: "Gallery"
+            name: "gallery"
+            widget: "object"
+            fields:
+              - label: "Gallery Images"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.caption}}"
+                min: 10
+                max: 10
+                fields:
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Caption", name: "caption", widget: "string" }
+
+          - label: "Process"
+            name: "process"
+            widget: "object"
+            fields:
+              - label: "Steps"
+                name: "steps"
+                widget: "list"
+                summary: "{{fields.title}}"
+                min: 4
+                max: 4
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Service Area"
+            name: "serviceArea"
+            widget: "object"
+            fields:
+              - { label: "Copy", name: "copy", widget: "text" }
+
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Carter Phone Number", name: "carterPhone", widget: "string" }
+              - { label: "John Phone Number", name: "johnPhone", widget: "string" }
+              - { label: "Instagram URL", name: "instagramUrl", widget: "string" }
+              - { label: "Instagram Handle", name: "instagramHandle", widget: "string" }
