@@ -229,6 +229,10 @@ textarea {
   box-shadow: 0 10px 24px rgba(23, 48, 37, 0.16);
 }
 
+.site-header .button-primary {
+  color: #fff;
+}
+
 .button-primary:hover,
 .button-primary:focus-visible {
   box-shadow: 0 16px 30px rgba(23, 48, 37, 0.22);
@@ -444,9 +448,18 @@ h3 {
 }
 
 .value-card {
-  padding: 1.5rem 0.2rem 0;
+  padding: 1.55rem 0.35rem 0;
   border-top: 1px solid rgba(23, 32, 25, 0.14);
-  transition: border-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-premium);
+  cursor: default;
+}
+
+.value-index {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
 }
 
 .value-card p {
@@ -457,18 +470,38 @@ h3 {
 .fit-for-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.8rem;
   margin-top: 1.7rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(23, 32, 25, 0.1);
+}
+
+.fit-for-label {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .fit-for-strip span {
-  padding: 0.72rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(23, 48, 37, 0.12);
-  background: rgba(255, 252, 245, 0.66);
+  position: relative;
   color: var(--green-rich);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
+  cursor: default;
+}
+
+.fit-for-strip span:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.9rem;
+  margin-left: 0.8rem;
+  background: rgba(23, 32, 25, 0.16);
+  vertical-align: middle;
 }
 
 .services-section {
@@ -595,22 +628,53 @@ h3 {
   background: var(--gold);
 }
 
-.about-note,
-.region-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.about-note {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem 1.2rem;
   margin-top: 1.35rem;
 }
 
-.about-note span,
-.region-badges span {
-  padding: 0.7rem 1rem;
-  border-radius: 999px;
-  background: rgba(23, 48, 37, 0.08);
-  border: 1px solid rgba(23, 48, 37, 0.1);
+.about-detail,
+.region-detail {
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(23, 32, 25, 0.12);
+  cursor: default;
+}
+
+.about-detail strong,
+.region-detail strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.about-detail span,
+.region-detail span {
   color: var(--green-rich);
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.region-badges {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+}
+
+.region-detail span {
+  color: rgba(247, 243, 234, 0.92);
+}
+
+.service-area-card .region-detail {
+  border-top-color: rgba(247, 243, 234, 0.18);
+}
+
+.service-area-card .region-detail strong {
+  color: rgba(200, 178, 139, 0.94);
 }
 
 .gallery-section {
@@ -1082,7 +1146,6 @@ h3 {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .value-card:hover,
   .process-card:hover {
     transform: translateY(-2px);
     border-color: rgba(23, 48, 37, 0.26);
@@ -1270,7 +1333,15 @@ h3 {
   }
 
   .fit-for-strip {
-    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fit-for-strip span:not(:last-child)::after {
+    display: none;
+  }
+
+  .about-note {
+    grid-template-columns: 1fr;
   }
 
   .button {
