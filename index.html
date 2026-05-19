@@ -20,6 +20,7 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="images/elevated-ag-3.jpg" />
+    <link rel="icon" type="image/png" href="images/elevated-ag-logo.png" />
     <link rel="preload" as="image" href="images/elevated-ag-3.jpg" />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
@@ -39,6 +40,7 @@
         },
         "image": "images/elevated-ag-3.jpg",
         "url": "/",
+        "sameAs": ["https://www.instagram.com/elevated_ag/"],
         "contactPoint": [
           {
             "@type": "ContactPoint",
@@ -95,14 +97,6 @@
           <a href="#about">About</a>
           <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
-          <a
-            class="nav-social"
-            href="https://www.instagram.com/elevated_ag/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram
-          </a>
           <a class="button button-outline nav-call" href="tel:+12053322810">Call Us</a>
           <a class="button button-primary nav-cta" href="#contact">Request a Quote</a>
         </nav>
@@ -120,7 +114,7 @@
         <div class="hero-overlay"></div>
         <div class="container hero-content">
           <div class="hero-panel">
-            <p class="eyebrow">Field-Ready Drone Services</p>
+            <p class="eyebrow">Auburn, Alabama Drone Services</p>
             <h1>Precision Drone Spraying for Forestry, Pasture, and Row-Crop Land</h1>
             <p class="hero-copy">
               Auburn-based drone application and land management services for farmers, timber
@@ -161,6 +155,14 @@
               <h3>Efficiency</h3>
               <p>Cover acreage quickly with less disruption to land, crops, and operations.</p>
             </article>
+          </div>
+
+          <div class="fit-for-strip" aria-label="Best fit for">
+            <span>Farmers</span>
+            <span>Timber Owners</span>
+            <span>Pasture Landowners</span>
+            <span>Hunting Property Managers</span>
+            <span>Rural Land Managers</span>
           </div>
         </div>
       </section>
@@ -238,6 +240,7 @@
                   Thermal support during dormant months to help hunters and landowners locate deer
                   more effectively and responsibly.
                 </p>
+                <p class="service-note">Thermal services are typically offered during dormant months and seasonal windows.</p>
                 <a href="#contact">Request This Service</a>
               </div>
             </article>
@@ -254,6 +257,7 @@
                   Thermal surveys for hunting properties and land managers who need a clearer read
                   on deer activity and herd presence.
                 </p>
+                <p class="service-note">Thermal services are typically offered during dormant months and seasonal windows.</p>
                 <a href="#contact">Request This Service</a>
               </div>
             </article>
@@ -265,12 +269,12 @@
         <div class="container split-layout">
           <div class="split-copy">
             <p class="eyebrow">Why Drone Application</p>
-            <h2>Built for the Land. Traditional Equipment Can’t Always Reach Every Acre.</h2>
+            <h2>Application Built for Hard-to-Reach Acreage</h2>
             <p>
-              From wet fields and uneven terrain to forestry tracts and sensitive crop areas, drone
-              application gives landowners a flexible way to manage acreage without relying solely
-              on ground rigs or manual application. Elevated Ag brings modern drone technology to
-              real agricultural and forestry needs.
+              Drone application gives landowners a flexible way to treat acreage where traditional
+              equipment can be slow, disruptive, or difficult to operate. From wet fields and
+              uneven terrain to timber tracts and smaller acreage, Elevated Ag helps bring
+              efficient coverage to land that needs practical solutions.
             </p>
             <ul class="benefit-list">
               <li>Reduced soil compaction compared to heavy equipment</li>
@@ -323,6 +327,8 @@
             <div class="about-note">
               <span>Founded in Auburn, AL</span>
               <span>Serving Alabama and the Southeast</span>
+              <span>Forestry, Pasture &amp; Row-Crop Support</span>
+              <span>Thermal Services Available Seasonally</span>
             </div>
           </div>
         </div>
@@ -376,10 +382,14 @@
           </div>
 
           <div class="gallery-follow">
-            <p>
-              Follow along for field updates, drone work, forestry spraying, pasture application,
-              and seasonal thermal services across Alabama and the Southeast.
-            </p>
+            <div class="gallery-follow-copy">
+              <p class="eyebrow">Instagram</p>
+              <h3>Follow Elevated Ag in the Field</h3>
+              <p>
+                Follow along for field updates, drone work, forestry spraying, pasture application,
+                and seasonal thermal services across Alabama and the Southeast.
+              </p>
+            </div>
             <a
               class="button button-outline"
               href="https://www.instagram.com/elevated_ag/"
@@ -439,25 +449,6 @@
             <span>Central Alabama</span>
             <span>South Alabama</span>
             <span>Southeast Region</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section lead-cta-section" aria-labelledby="lead-cta-title">
-        <div class="container lead-cta-card">
-          <div class="lead-cta-copy">
-            <p class="eyebrow">Next Steps</p>
-            <h2 id="lead-cta-title">Ready to Talk Through Your Property or Acreage?</h2>
-            <p>
-              Whether you need forestry and pasture support, crop application, or thermal work,
-              Elevated Ag makes it easy to get a clear quote and a practical plan for the land you
-              manage.
-            </p>
-          </div>
-          <div class="lead-cta-actions">
-            <a class="button button-primary" href="#contact">Request a Quote</a>
-            <a class="button button-outline" href="tel:+12053322810">Call Carter</a>
-            <a class="button button-outline" href="mailto:elevatedag2@gmail.com">Email Us</a>
           </div>
         </div>
       </section>
@@ -522,10 +513,17 @@
             <div class="quote-form-panel">
               <div class="quote-form-head">
                 <h3>Project Details</h3>
-                <p>Share the basics and we’ll be ready for a real conversation when the form is connected.</p>
+                <p>Share the basics and we’ll review the job, acreage, access, and next steps.</p>
               </div>
 
-              <form class="quote-form" id="quote-form" action="#" method="post">
+              <form class="quote-form" id="quote-form" name="quote-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="quote-request" />
+                <p class="hidden-field">
+                  <label>
+                    Don’t fill this out if you're human:
+                    <input name="bot-field" />
+                  </label>
+                </p>
                 <div class="field-row">
                   <label>
                     Name
@@ -574,8 +572,7 @@
                 </label>
                 <button class="button button-primary" type="submit">Submit Quote Request</button>
                 <p class="form-note" id="form-note" aria-live="polite">
-                  This form is not live yet. Connect it to Formspree, Netlify Forms, or your preferred
-                  backend service before using it for real submissions.
+                  We’ll review your request and follow up with the next steps for your property.
                 </p>
               </form>
             </div>
@@ -609,7 +606,7 @@
         <div class="footer-contact">
           <h3>Contact</h3>
           <p><span>Email</span><a href="mailto:elevatedag2@gmail.com">elevatedag2@gmail.com</a></p>
-          <p><span>Carter</span><a href="tel:+12053322810">(205) 332-2810</a></p>
+          <p><span>Carter</span><a href="tel:+12053322810">+1 (205) 332-2810</a></p>
           <p><span>John</span><a href="tel:+13343337463">(334) 333-7463</a></p>
           <p><span>Instagram</span>
             <a href="https://www.instagram.com/elevated_ag/" target="_blank" rel="noopener noreferrer">

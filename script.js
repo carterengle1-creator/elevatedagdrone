@@ -1,8 +1,6 @@
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
 const navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
-const quoteForm = document.querySelector("#quote-form");
-const formNote = document.querySelector("#form-note");
 const trackedSections = document.querySelectorAll('section[id]');
 
 if (navToggle && siteNav) {
@@ -64,12 +62,4 @@ if (trackedSections.length && navLinks.length) {
 
   trackedSections.forEach((section) => observer.observe(section));
   setActiveLink("home");
-}
-
-if (quoteForm && formNote) {
-  quoteForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    formNote.textContent =
-      "This form is currently a design-ready placeholder. Connect it to Formspree, Netlify Forms, or your preferred backend before publishing live.";
-  });
 }
