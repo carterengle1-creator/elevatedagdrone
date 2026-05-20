@@ -20,6 +20,7 @@ const revealItems = document.querySelectorAll(".reveal");
 const technologyModelCard = document.querySelector(".technology-model-card");
 const technologyModel = document.querySelector(".technology-model-viewer");
 const technologyModelFallback = document.querySelector(".technology-model-fallback");
+const technologyModelFallbackMessage = document.querySelector(".technology-model-fallback-message");
 const galleryTrack = document.querySelector(".gallery-slider-track");
 const gallerySlides = document.querySelectorAll(".gallery-slide");
 const galleryPrev = document.querySelector(".gallery-control-prev");
@@ -397,14 +398,15 @@ if (trackedSections.length && navLinks.length) {
   };
 
   const updateActiveSection = () => {
-    const offset = getHeaderOffset() + 40;
-    const scrollPosition = window.scrollY + offset;
-
+    const headerOffset = getHeaderOffset();
+    const viewportProbe = window.scrollY + headerOffset + window.innerHeight * 0.26;
     let activeId = trackedSections[0]?.id || "home";
 
     trackedSections.forEach((section) => {
       const sectionTop = section.offsetTop;
-      if (scrollPosition >= sectionTop) {
+      const sectionBottom = sectionTop + section.offsetHeight;
+
+      if (viewportProbe >= sectionTop && viewportProbe < sectionBottom) {
         activeId = section.id;
       }
     });
@@ -442,13 +444,21 @@ if (revealItems.length) {
 
 if (technologyModelCard && technologyModelFallback && technologyModel) {
   let modelLoaded = false;
+  let fallbackShown = false;
 
-  const showTechnologyFallback = () => {
-    if (modelLoaded) {
+  const showTechnologyFallback = (message) => {
+    if (modelLoaded || fallbackShown) {
       return;
     }
+
+    fallbackShown = true;
     technologyModelCard.classList.add("is-fallback");
     technologyModelFallback.hidden = false;
+    if (technologyModelFallbackMessage) {
+      technologyModelFallbackMessage.textContent =
+        message || "3D drone preview loading is unavailable right now.";
+      technologyModelFallbackMessage.hidden = false;
+    }
   };
 
   if (prefersReducedMotion) {
@@ -457,20 +467,29 @@ if (technologyModelCard && technologyModelFallback && technologyModel) {
 
   technologyModel.addEventListener("error", () => {
     console.error("Drone GLB failed to load. Check /models/drone.glb path.");
-    showTechnologyFallback();
+    showTechnologyFallback(
+      "3D drone model could not load. Please confirm that /models/drone.glb is available."
+    );
   });
   technologyModel.addEventListener("load", () => {
     modelLoaded = true;
+    fallbackShown = false;
     technologyModelFallback.hidden = true;
     technologyModelCard.classList.remove("is-fallback");
+    if (technologyModelFallbackMessage) {
+      technologyModelFallbackMessage.hidden = true;
+      technologyModelFallbackMessage.textContent = "";
+    }
   });
 
   if (!window.customElements?.get("model-viewer")) {
     console.error("model-viewer component did not register. Check the model-viewer script import.");
-    showTechnologyFallback();
+    showTechnologyFallback("3D drone preview loading is unavailable right now.");
   }
 
-  window.setTimeout(showTechnologyFallback, 4500);
+  window.setTimeout(() => {
+    showTechnologyFallback("3D drone preview is still loading. Please check the /models/drone.glb file path.");
+  }, 4500);
 }
 
 if (galleryTrack && gallerySlides.length) {
