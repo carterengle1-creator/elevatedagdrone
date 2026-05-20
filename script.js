@@ -14,8 +14,12 @@ const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
 const navLinks = document.querySelectorAll('.site-nav-links a[href^="#"]');
 const navMenuLinks = document.querySelectorAll('.site-nav a[href]');
+const sectionJumpLinks = document.querySelectorAll('a[href^="#"]:not([href="#"])');
 const trackedSections = document.querySelectorAll("section[id]");
 const revealItems = document.querySelectorAll(".reveal");
+const technologyModelCard = document.querySelector(".technology-model-card");
+const technologyModel = document.querySelector(".technology-model-viewer");
+const technologyModelFallback = document.querySelector(".technology-model-fallback");
 const galleryTrack = document.querySelector(".gallery-slider-track");
 const gallerySlides = document.querySelectorAll(".gallery-slide");
 const galleryPrev = document.querySelector(".gallery-control-prev");
@@ -291,6 +295,51 @@ const loadCmsContent = async () => {
 
 loadCmsContent();
 
+const getHeaderOffset = () => {
+  if (!siteHeader) {
+    return 24;
+  }
+
+  return siteHeader.getBoundingClientRect().height + 18;
+};
+
+const scrollToTarget = (target) => {
+  if (!target) {
+    return;
+  }
+
+  const targetTop = window.scrollY + target.getBoundingClientRect().top - getHeaderOffset();
+  const behavior = prefersReducedMotion ? "auto" : "smooth";
+
+  window.scrollTo({
+    top: Math.max(0, targetTop),
+    behavior
+  });
+};
+
+if (sectionJumpLinks.length) {
+  sectionJumpLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href");
+      if (!href || !href.startsWith("#")) {
+        return;
+      }
+
+      const target = document.querySelector(href);
+      if (!target) {
+        return;
+      }
+
+      event.preventDefault();
+      scrollToTarget(target);
+
+      if (window.location.hash) {
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      }
+    });
+  });
+}
+
 const syncHeaderState = () => {
   if (!siteHeader) {
     return;
@@ -347,24 +396,25 @@ if (trackedSections.length && navLinks.length) {
     }
   };
 
-  const activeSectionObserver = new IntersectionObserver(
-    (entries) => {
-      const visibleSection = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+  const updateActiveSection = () => {
+    const offset = getHeaderOffset() + 40;
+    const scrollPosition = window.scrollY + offset;
 
-      if (visibleSection) {
-        setActiveLink(visibleSection.target.id);
+    let activeId = trackedSections[0]?.id || "home";
+
+    trackedSections.forEach((section) => {
+      const sectionTop = section.offsetTop;
+      if (scrollPosition >= sectionTop) {
+        activeId = section.id;
       }
-    },
-    {
-      rootMargin: "-22% 0px -52% 0px",
-      threshold: [0.15, 0.35, 0.55]
-    }
-  );
+    });
 
-  trackedSections.forEach((section) => activeSectionObserver.observe(section));
-  setActiveLink("home");
+    setActiveLink(activeId);
+  };
+
+  updateActiveSection();
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("resize", updateActiveSection);
 }
 
 if (revealItems.length) {
@@ -388,6 +438,31 @@ if (revealItems.length) {
 
     revealItems.forEach((item) => revealObserver.observe(item));
   }
+}
+
+if (technologyModelCard && technologyModelFallback && technologyModel) {
+  let modelLoaded = false;
+
+  const showTechnologyFallback = () => {
+    if (modelLoaded) {
+      return;
+    }
+    technologyModelCard.classList.add("is-fallback");
+    technologyModelFallback.hidden = false;
+  };
+
+  if (prefersReducedMotion) {
+    technologyModel.removeAttribute("auto-rotate");
+  }
+
+  technologyModel.addEventListener("error", showTechnologyFallback);
+  technologyModel.addEventListener("load", () => {
+    modelLoaded = true;
+    technologyModelFallback.hidden = true;
+    technologyModelCard.classList.remove("is-fallback");
+  });
+
+  window.setTimeout(showTechnologyFallback, 4500);
 }
 
 if (galleryTrack && gallerySlides.length) {

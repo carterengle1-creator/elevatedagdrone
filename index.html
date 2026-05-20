@@ -29,6 +29,10 @@
     <link rel="icon" type="image/png" href="images/elevated-ag-logo.png" />
     <link rel="preload" as="image" href="images/elevated-ag-5.jpg" />
     <link rel="stylesheet" href="styles.css" />
+    <script
+      type="module"
+      src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
+    ></script>
     <script id="localbusiness-schema" type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -320,7 +324,7 @@
             <p id="services-intro">
               From forestry tracts and pastureland to row-crop acreage and hunting properties,
               Elevated Ag provides practical drone support for real field conditions across Alabama
-              and the Southeast.
+              and the wider Southeast.
             </p>
           </div>
 
@@ -380,7 +384,96 @@
         </div>
       </section>
 
-      <section class="section technology-section" id="technology">
+      <section class="section technology-story-section" id="technology">
+        <div class="shell technology-story-shell">
+          <div class="technology-story-grid">
+            <div class="technology-story-copy reveal">
+              <div class="section-heading technology-story-heading">
+                <p class="eyebrow">Technology</p>
+                <h2>Precision Technology, Built for Working Ground</h2>
+                <p>
+                  Elevated Ag uses drone application technology to help landowners treat more acreage
+                  with less ground impact, better access, and more efficient coverage across forestry,
+                  pasture, row-crop, and hunting properties.
+                </p>
+              </div>
+
+              <div class="technology-story-list">
+                <article class="tech-story-panel reveal reveal-delay-1">
+                  <span class="tech-story-index">01</span>
+                  <h3>Reach Ground Equipment Can’t</h3>
+                  <p>
+                    Drone application helps treat wet, uneven, wooded, or hard-to-access areas
+                    without relying on heavy ground equipment.
+                  </p>
+                </article>
+
+                <article class="tech-story-panel reveal reveal-delay-2">
+                  <span class="tech-story-index">02</span>
+                  <h3>Cover More Acreage with Less Impact</h3>
+                  <p>
+                    Targeted aerial application can reduce disruption to land, crops, pastures,
+                    and timber while improving efficiency during important treatment windows.
+                  </p>
+                </article>
+
+                <article class="tech-story-panel reveal reveal-delay-3">
+                  <span class="tech-story-index">03</span>
+                  <h3>Built for Alabama Field Conditions</h3>
+                  <p>
+                    From forestry tracts and pastureland to row-crop acreage and hunting properties,
+                    Elevated Ag is built for practical work across real Southern ground.
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <div class="technology-model-shell reveal reveal-delay-2">
+              <div class="technology-model-card">
+                <div class="technology-model-glow" aria-hidden="true"></div>
+                <div class="technology-model-frame">
+                  <model-viewer
+                    class="technology-model-viewer"
+                    src="/models/drone.glb"
+                    poster="images/elevated-ag-4.jpg"
+                    alt="3D model of an agricultural drone"
+                    camera-controls
+                    auto-rotate
+                    auto-rotate-delay="0"
+                    rotation-per-second="8deg"
+                    interaction-prompt="none"
+                    shadow-intensity="1"
+                    shadow-softness="0.8"
+                    exposure="1"
+                    environment-image="neutral"
+                    loading="lazy"
+                  ></model-viewer>
+                  <div class="technology-model-fallback" hidden>
+                    <img
+                      src="images/elevated-ag-4.jpg"
+                      alt="Elevated Ag spray drone in front of the founders"
+                      loading="lazy"
+                    />
+                    <p>3D drone preview loading.</p>
+                  </div>
+                </div>
+                <div class="technology-model-meta">
+                  <div>
+                    <strong>Application Focus</strong>
+                    <span>Forestry, pasture, row-crop, and seasonal thermal support</span>
+                  </div>
+                  <div>
+                    <strong>Built For</strong>
+                    <span>Working landowners across Alabama and the Southeast</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section technology-section">
         <div class="shell">
           <div class="technology-panel reveal">
             <div class="technology-media">
@@ -566,8 +659,7 @@
               <h2>Serving Alabama and the Southeast</h2>
               <p id="service-area-copy">
                 Based in Auburn, Alabama, Elevated Ag provides drone support for landowners, farmers,
-                forestry operators, and hunting property managers across Alabama and the surrounding
-                Southeast region.
+                forestry operators, and hunting property managers across Alabama and the wider Southeast.
               </p>
             </div>
             <div class="region-badges reveal reveal-delay-2" aria-label="Service regions">
