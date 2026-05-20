@@ -12,9 +12,18 @@
 const siteHeader = document.querySelector(".site-header");
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
-const navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
+const navLinks = document.querySelectorAll('.site-nav-links a[href^="#"]');
+const navMenuLinks = document.querySelectorAll('.site-nav a[href]');
 const trackedSections = document.querySelectorAll("section[id]");
 const revealItems = document.querySelectorAll(".reveal");
+const galleryTrack = document.querySelector(".gallery-slider-track");
+const gallerySlides = document.querySelectorAll(".gallery-slide");
+const galleryPrev = document.querySelector(".gallery-control-prev");
+const galleryNext = document.querySelector(".gallery-control-next");
+const galleryDots = document.querySelectorAll("[data-gallery-dot]");
+const galleryCount = document.querySelector(".gallery-slider-count");
+const galleryStage = document.querySelector(".gallery-stage");
+const faqItems = document.querySelectorAll(".faq-item");
 const quoteForm = document.querySelector("#quote-form");
 const quoteFormNote = document.querySelector("#form-note");
 const submitButton = quoteForm?.querySelector('button[type="submit"]');
@@ -166,15 +175,15 @@ const applySchema = (content) => {
     }
 
     if (contact?.carterPhone) {
-      schema.telephone = phoneToTel(contact.carterPhone).replace("tel:", "");
+      schema.telephone = contact.carterPhone;
       if (schema.contactPoint?.[0]) {
-        schema.contactPoint[0].telephone = phoneToTel(contact.carterPhone).replace("tel:", "");
+        schema.contactPoint[0].telephone = contact.carterPhone;
         schema.contactPoint[0].email = contact.email;
       }
     }
 
     if (contact?.johnPhone && schema.contactPoint?.[1]) {
-      schema.contactPoint[1].telephone = phoneToTel(contact.johnPhone).replace("tel:", "");
+      schema.contactPoint[1].telephone = contact.johnPhone;
       schema.contactPoint[1].email = contact.email;
     }
 
@@ -300,7 +309,7 @@ if (navToggle && siteNav) {
     document.body.classList.toggle("nav-open", isOpen);
   });
 
-  navLinks.forEach((link) => {
+  navMenuLinks.forEach((link) => {
     link.addEventListener("click", () => {
       siteNav.classList.remove("is-open");
       navToggle.setAttribute("aria-expanded", "false");
@@ -379,6 +388,118 @@ if (revealItems.length) {
 
     revealItems.forEach((item) => revealObserver.observe(item));
   }
+}
+
+if (galleryTrack && gallerySlides.length) {
+  let currentSlide = 0;
+  const totalSlides = gallerySlides.length;
+  let autoplayTimer = null;
+  const autoplayDelay = 4800;
+
+  const updateGallery = (index) => {
+    currentSlide = (index + totalSlides) % totalSlides;
+
+    if (galleryCount) {
+      galleryCount.textContent = `${currentSlide + 1} / ${totalSlides}`;
+    }
+
+    gallerySlides.forEach((slide) => {
+      const isActive = Number(slide.dataset.galleryIndex) === currentSlide;
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
+    });
+
+    galleryDots.forEach((dot) => {
+      const isActive = Number(dot.dataset.galleryDot) === currentSlide;
+      dot.classList.toggle("is-active", isActive);
+      dot.setAttribute("aria-pressed", String(isActive));
+    });
+  };
+
+  const stopAutoplay = () => {
+    if (autoplayTimer) {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  };
+
+  const startAutoplay = () => {
+    if (prefersReducedMotion || autoplayTimer) {
+      return;
+    }
+
+    autoplayTimer = window.setInterval(() => {
+      updateGallery(currentSlide + 1);
+    }, autoplayDelay);
+  };
+
+  const goToSlide = (index) => {
+    updateGallery(index);
+    stopAutoplay();
+    startAutoplay();
+  };
+
+  galleryPrev?.addEventListener("click", () => goToSlide(currentSlide - 1));
+  galleryNext?.addEventListener("click", () => goToSlide(currentSlide + 1));
+
+  galleryDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      goToSlide(Number(dot.dataset.galleryDot));
+    });
+  });
+
+  if (galleryStage) {
+    galleryStage.addEventListener("mouseenter", stopAutoplay);
+    galleryStage.addEventListener("mouseleave", startAutoplay);
+
+    galleryStage.addEventListener("focusin", stopAutoplay);
+    galleryStage.addEventListener("focusout", (event) => {
+      if (!galleryStage.contains(event.relatedTarget)) {
+        startAutoplay();
+      }
+    });
+  }
+
+  galleryStage?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goToSlide(currentSlide - 1);
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goToSlide(currentSlide + 1);
+    }
+  });
+
+  updateGallery(0);
+  startAutoplay();
+}
+
+if (faqItems.length) {
+  faqItems.forEach((item) => {
+    const button = item.querySelector(".faq-question");
+    if (!button) {
+      return;
+    }
+
+    button.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+
+      faqItems.forEach((faqItem) => {
+        faqItem.classList.remove("is-open");
+        const faqButton = faqItem.querySelector(".faq-question");
+        if (faqButton) {
+          faqButton.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      if (willOpen) {
+        item.classList.add("is-open");
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
 }
 
 if (quoteForm && submitButton) {

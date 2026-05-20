@@ -11,8 +11,8 @@
     "trustLine": "Auburn, Alabama | Serving Alabama and the Southeast"
   },
   "services": {
-    "heading": "Drone Services Built for Working Landowners",
-    "intro": "From forestry tracts and pastureland to crop ground and hunting properties, Elevated Ag offers practical drone support for real field conditions across Alabama and the Southeast.",
+    "heading": "Premium Drone Services for Working Ground",
+    "intro": "From forestry tracts and pastureland to row-crop acreage and hunting properties, Elevated Ag provides practical drone support for real field conditions across Alabama and the Southeast.",
     "items": [
       {
         "title": "Forestry Spraying",
@@ -42,7 +42,7 @@
     ]
   },
   "about": {
-    "heading": "Auburn-Based. Agriculture-Focused. Built for the Southeast.",
+    "heading": "Helping Landowners Manage More Ground with Better Visibility",
     "paragraphs": [
       "Elevated Ag was founded in Auburn, Alabama by John Hixon and Carter Engle to serve farmers, timber owners, hunting property managers, and rural landowners through practical drone application services.",
       "With experience shaped by Alabama Extension, SkyTech Drones, and Hinterland Drones, Elevated Ag brings modern drone technology to real agricultural and forestry needs across Alabama and the Southeast.",
@@ -114,7 +114,7 @@
     ]
   },
   "serviceArea": {
-    "copy": "Based in Auburn, Alabama, Elevated Ag serves landowners, farmers, forestry operators, and hunting property managers across Alabama and the surrounding Southeast region."
+    "copy": "Based in Auburn, Alabama, Elevated Ag provides drone support for landowners, farmers, forestry operators, and hunting property managers across Alabama and the surrounding Southeast region."
   },
   "contact": {
     "email": "elevatedag2@gmail.com",
