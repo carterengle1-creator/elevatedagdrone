@@ -455,12 +455,20 @@ if (technologyModelCard && technologyModelFallback && technologyModel) {
     technologyModel.removeAttribute("auto-rotate");
   }
 
-  technologyModel.addEventListener("error", showTechnologyFallback);
+  technologyModel.addEventListener("error", () => {
+    console.error("Drone GLB failed to load. Check /models/drone.glb path.");
+    showTechnologyFallback();
+  });
   technologyModel.addEventListener("load", () => {
     modelLoaded = true;
     technologyModelFallback.hidden = true;
     technologyModelCard.classList.remove("is-fallback");
   });
+
+  if (!window.customElements?.get("model-viewer")) {
+    console.error("model-viewer component did not register. Check the model-viewer script import.");
+    showTechnologyFallback();
+  }
 
   window.setTimeout(showTechnologyFallback, 4500);
 }
