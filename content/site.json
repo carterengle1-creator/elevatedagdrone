@@ -5,48 +5,48 @@
     "ogImage": "images/elevated-ag-3.jpg"
   },
   "hero": {
-    "eyebrow": "Auburn, Alabama Drone Services",
-    "headline": "Precision Drone Spraying for Forestry, Pasture, and Row-Crop Land",
-    "subheadline": "Auburn-based drone application and land management services for farmers, timber owners, hunting properties, and rural landowners across Alabama and the Southeast.",
-    "trustLine": "Auburn, Alabama | Serving Alabama and the Southeast"
+    "eyebrow": "Auburn, Alabama · Est. 2026",
+    "headline": "Drone Spraying for Working Alabama Land",
+    "subheadline": "John Hixon and Carter Engle founded Elevated Ag after graduating from Auburn University — trained under Alabama Extension, SkyTech Drones, and Hinterland Drones. We treat forestry tracts, pastureland, and row-crop fields for landowners across Alabama and the Southeast.",
+    "trustLine": "FAA Part 107 Certified · Licensed Pesticide Applicator · Commercially Insured"
   },
   "services": {
-    "heading": "Premium Drone Services for Working Ground",
-    "intro": "From forestry tracts and pastureland to row-crop acreage and hunting properties, Elevated Ag provides practical drone support for real field conditions across Alabama and the wider Southeast.",
+    "heading": "Five Services. One Operator You Can Call.",
+    "intro": "Elevated Ag treats forestry tracts, pastureland, and row-crop fields across Alabama — and runs thermal deer recovery and population surveys for hunting properties. Based in Auburn. Available across the Southeast.",
     "items": [
       {
         "title": "Forestry Spraying",
-        "description": "Field-ready application for timber stands, replanting areas, and forestry tracts where traditional equipment may be limited.",
+        "description": "Drone application for timber stands, replanting zones, and hardwood conversion areas — covering wet bottoms, steep slopes, and wooded terrain where ground equipment can't safely operate.",
         "image": "images/elevated-ag-6.jpg"
       },
       {
         "title": "Pasture Spraying",
-        "description": "Efficient coverage for pastureland needing weed control, brush treatment, and practical support for hard-to-access acreage.",
+        "description": "Weed control, brush treatment, and broadleaf suppression across pastureland — efficient coverage over uneven or waterlogged acreage without tractor or boom sprayer access issues.",
         "image": "images/elevated-ag-9.jpg"
       },
       {
         "title": "Row-Crop Spraying",
-        "description": "Timely, targeted drone application support for row-crop operations that need flexible coverage during critical treatment windows.",
+        "description": "Aerial application for corn, soybeans, cotton, and other row crops during tight treatment windows — useful when fields are too wet to run ground equipment or canopy closure makes boom application difficult.",
         "image": "images/elevated-ag-4.jpg"
       },
       {
         "title": "Thermal Deer Recovery",
-        "description": "Thermal support during dormant months to help hunters and landowners locate deer more effectively and responsibly.",
-        "image": "images/elevated-ag-thermal-2.jpg"
+        "description": "A warm deer shows clearly against a cold field or woodline. Our thermal flights cover ground fast — most effective within the first hour after last light when thermal contrast is highest.",
+        "image": "images/elevated-ag-recovery-4.jpg"
       },
       {
         "title": "Deer Population Surveys",
-        "description": "Thermal surveys for hunting properties and land managers who need a clearer read on deer activity and herd presence.",
-        "image": "images/elevated-ag-thermal-1.jpg"
+        "description": "Pre-season thermal flights give hunting property managers an actual deer count across their acreage — real numbers from real flights, not trail camera estimates. Flown during winter dormant months for best ground contrast.",
+        "image": "images/elevated-ag-recovery-3.jpg"
       }
     ]
   },
   "about": {
-    "heading": "Helping Landowners Manage More Ground with Better Visibility",
+    "heading": "Two Auburn Men. One Practical Mission.",
     "paragraphs": [
-      "Elevated Ag was founded in Auburn, Alabama by John Hixon and Carter Engle to serve farmers, timber owners, hunting property managers, and rural landowners through practical drone application services.",
-      "With experience shaped by Alabama Extension, SkyTech Drones, and Hinterland Drones, Elevated Ag brings modern drone technology to real agricultural and forestry needs across Alabama and the Southeast.",
-      "Built on hard work, stewardship, faith, and respect for the land, Elevated Ag exists to help landowners manage acreage with more precision, access, and efficiency."
+      "John Hixon and Carter Engle founded Elevated Ag in Auburn, Alabama after graduating from Auburn University in May 2026 — built from the ground up to serve farmers, timber owners, hunting property managers, and rural landowners who need real drone application support.",
+      "Their training runs through Dr. Steve Li at Alabama Extension, Mike Bradford at SkyTech Drones, and the Tatum brothers at Hinterland Drones — operators who know Southern land, real field conditions, and what it takes to do this work right.",
+      "Elevated Ag is built on hard work, stewardship, faith, and respect for the land. The goal is straightforward: help landowners manage more acreage with better access and less ground impact."
     ]
   },
   "gallery": {
@@ -80,12 +80,12 @@
         "caption": "Thermal deer recovery support in the field"
       },
       {
-        "image": "images/elevated-ag-thermal-1.jpg",
-        "caption": "Thermal drone survey view"
+        "image": "images/elevated-ag-recovery-3.jpg",
+        "caption": "Aerial recovery survey view"
       },
       {
-        "image": "images/elevated-ag-9.jpg",
-        "caption": "Drone support on ag land"
+        "image": "images/elevated-ag-recovery-3.jpg",
+        "caption": "Recovery support in wooded cover"
       },
       {
         "image": "images/elevated-ag-10.jpg",

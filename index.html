@@ -28,11 +28,10 @@
     <meta id="og-image" property="og:image" content="images/elevated-ag-5.jpg" />
     <link rel="icon" type="image/png" href="images/elevated-ag-logo.png" />
     <link rel="preload" as="image" href="images/elevated-ag-5.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <script
-      type="module"
-      src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
-    ></script>
     <script id="localbusiness-schema" type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -151,7 +150,7 @@
             <a href="#contact">Contact</a>
           </div>
           <div class="site-nav-actions">
-            <a class="button button-ghost nav-call" data-john-phone-link href="tel:+13343337463">Call Us</a>
+            <a class="button button-ghost nav-call" data-john-phone-link href="tel:+13343337463"><span data-john-phone-text>(334) 333-7463</span></a>
             <a class="button button-primary nav-cta" href="#contact">Request a Quote</a>
           </div>
         </nav>
@@ -169,67 +168,54 @@
         <div class="hero-overlay"></div>
         <div class="shell hero-shell">
           <div class="hero-copy-block">
-            <p id="hero-eyebrow" class="eyebrow hero-reveal hero-delay-1">Auburn, Alabama Drone Services</p>
-            <h1 id="hero-headline" class="hero-reveal hero-delay-2">Precision Drone Spraying for Forestry, Pasture, and Row-Crop Land</h1>
+            <p id="hero-eyebrow" class="eyebrow hero-reveal hero-delay-1">Auburn, Alabama · Est. 2026</p>
+            <h1 id="hero-headline" class="hero-reveal hero-delay-2">Drone Spraying for Working Alabama Land</h1>
             <p id="hero-subheadline" class="hero-copy hero-reveal hero-delay-3">
-              Auburn-based drone application and land management services for farmers, timber owners,
-              hunting properties, and rural landowners across Alabama and the Southeast.
+              John Hixon and Carter Engle founded Elevated Ag after graduating from Auburn University —
+              trained under Alabama Extension, SkyTech Drones, and Hinterland Drones. We treat forestry
+              tracts, pastureland, and row-crop fields for landowners across Alabama and the Southeast.
             </p>
             <div class="hero-actions hero-reveal hero-delay-4">
               <a class="button button-primary" href="#contact">Request a Quote</a>
               <a class="button button-light" href="#about">Learn More</a>
             </div>
             <p id="hero-trust-line" class="trust-line hero-reveal hero-delay-5">
-              Auburn, Alabama | Serving Alabama and the Southeast
+              FAA Part 107 Certified · Licensed Pesticide Applicator · Commercially Insured
             </p>
           </div>
 
-          <aside class="hero-glass-card reveal reveal-delay-3" aria-label="Elevated Ag overview">
-            <div class="hero-glass-media">
-              <img src="images/elevated-ag-4.jpg" alt="Elevated Ag founders and spray drone in the field" loading="lazy" />
+          <aside class="hero-photo-card reveal reveal-delay-3" aria-label="Elevated Ag founders John Hixon and Carter Engle with their spray drone">
+            <div class="hero-photo-frame">
+              <img
+                src="images/elevated-ag-4.jpg"
+                alt="John Hixon and Carter Engle, founders of Elevated Ag, with their agricultural spray drone in the field"
+                loading="eager"
+              />
             </div>
-            <div class="hero-glass-content">
-              <p class="glass-kicker">Field-Ready Support</p>
-              <h2>Built for Working Landowners</h2>
-              <p>
-                Forestry, pasture, row-crop, and seasonal thermal services delivered with practical
-                drone application across Alabama and the Southeast.
-              </p>
-              <div class="hero-glass-stat-row" aria-label="Elevated Ag highlights">
-                <div>
-                  <strong>5</strong>
-                  <span>Core Services</span>
-                </div>
-                <div>
-                  <strong>2</strong>
-                  <span>Founders</span>
-                </div>
-                <div>
-                  <strong>Based In</strong>
-                  <span>Auburn, Alabama</span>
-                </div>
-              </div>
+            <div class="hero-photo-badge">
+              <span class="hero-photo-names">John Hixon &amp; Carter Engle</span>
+              <span class="hero-photo-title">Founders · Auburn University '26</span>
             </div>
           </aside>
         </div>
 
         <div class="shell hero-meta-shell">
-          <div class="hero-meta reveal" aria-label="Elevated Ag service details">
+          <div class="hero-meta reveal" aria-label="Elevated Ag credentials">
             <div class="hero-meta-item">
-              <strong>Based</strong>
-              <span>Auburn, Alabama</span>
+              <strong>Certified</strong>
+              <span>FAA Part 107</span>
             </div>
             <div class="hero-meta-item">
-              <strong>Coverage</strong>
-              <span>Serving Alabama &amp; the Southeast</span>
+              <strong>Licensed</strong>
+              <span>Alabama Pesticide Applicator</span>
             </div>
             <div class="hero-meta-item">
-              <strong>Focus</strong>
-              <span>Forestry, Pasture &amp; Row-Crop Support</span>
+              <strong>Insured</strong>
+              <span>Commercially Covered</span>
             </div>
             <div class="hero-meta-item">
-              <strong>Seasonal</strong>
-              <span>Thermal Services Available</span>
+              <strong>Trained</strong>
+              <span>Auburn Univ. · Alabama Extension</span>
             </div>
           </div>
         </div>
@@ -237,41 +223,50 @@
 
       <section class="section about-section" id="about">
         <div class="shell about-shell">
-          <div class="about-intro reveal">
-            <p class="eyebrow">About Elevated Ag</p>
-            <h2 id="about-heading">Helping Landowners Manage More Ground with Better Visibility</h2>
-            <div class="about-stats">
-              <article>
-                <strong>2</strong>
-                <span>Founders</span>
-              </article>
-              <article>
-                <strong>5</strong>
-                <span>Service Lines</span>
-              </article>
-            <article>
-              <strong>Based In</strong>
-              <span>Auburn, Alabama</span>
-            </article>
+          <div class="about-photo reveal">
+            <img
+              src="images/elevated-ag-3.jpg"
+              alt="John Hixon and Carter Engle, founders of Elevated Ag, with their spray drone and trailer set up in an Alabama field"
+              loading="lazy" decoding="async"
+            />
           </div>
-          </div>
-
-          <div class="about-story reveal reveal-delay-2">
-            <p data-about-paragraph="0">
-              Elevated Ag was founded in Auburn, Alabama by John Hixon and Carter Engle to serve farmers,
-              timber owners, hunting property managers, and rural landowners through practical drone
-              application services.
-            </p>
-            <p data-about-paragraph="1">
-              With experience shaped by Alabama Extension, SkyTech Drones, and Hinterland Drones,
-              Elevated Ag brings modern drone technology to real agricultural and forestry needs across
-              Alabama and the Southeast.
-            </p>
-            <p data-about-paragraph="2">
-              Built on hard work, stewardship, faith, and respect for the land, Elevated Ag exists to help
-              landowners manage acreage with more precision, access, and efficiency.
-            </p>
-            <a class="button button-primary" href="#contact">Request a Quote</a>
+          <div class="about-content reveal reveal-delay-2">
+            <div class="about-intro">
+              <p class="eyebrow">About Elevated Ag</p>
+              <h2 id="about-heading">Two Auburn Men. One Practical Mission.</h2>
+              <div class="about-stats">
+                <article>
+                  <strong>Auburn, AL</strong>
+                  <span>Based In</span>
+                </article>
+                <article>
+                  <strong>FAA</strong>
+                  <span>Part 107 Certified</span>
+                </article>
+                <article>
+                  <strong>Est. '26</strong>
+                  <span>Auburn University</span>
+                </article>
+              </div>
+            </div>
+            <div class="about-story">
+              <p data-about-paragraph="0">
+                John Hixon and Carter Engle founded Elevated Ag in Auburn, Alabama after graduating
+                from Auburn University in May 2026 — built from the ground up to serve farmers, timber
+                owners, hunting property managers, and rural landowners who need real drone application support.
+              </p>
+              <p data-about-paragraph="1">
+                Their training runs through Dr. Steve Li at Alabama Extension, Mike Bradford at SkyTech
+                Drones, and the Tatum brothers at Hinterland Drones — operators who know Southern land,
+                real field conditions, and what it takes to do this work right.
+              </p>
+              <p data-about-paragraph="2">
+                Elevated Ag is built on hard work, stewardship, faith, and respect for the land. The
+                goal is straightforward: help landowners manage more acreage with better access and
+                less ground impact.
+              </p>
+              <a class="button button-primary" href="#contact">Request a Quote</a>
+            </div>
           </div>
         </div>
       </section>
@@ -330,7 +325,9 @@
 
           <div class="services-grid services-grid-premium">
             <article class="service-card service-card-large reveal reveal-delay-1" data-service-index="0">
-              <img class="service-image" src="images/elevated-ag-6.jpg" alt="Aerial view of Elevated Ag spray trailer staged beside Alabama timberland" loading="lazy" />
+              <div class="service-card-image-wrap">
+                <img class="service-image" src="images/elevated-ag-6.jpg" alt="Aerial view of Elevated Ag spray trailer staged beside Alabama timberland" loading="lazy" decoding="async" />
+              </div>
               <div class="service-card-content">
                 <p class="service-kicker">Forestry</p>
                 <h3 class="service-title">Forestry Spraying</h3>
@@ -340,7 +337,9 @@
             </article>
 
             <article class="service-card service-card-large reveal reveal-delay-2" data-service-index="1">
-              <img class="service-image" src="images/elevated-ag-9.jpg" alt="Elevated Ag field setup for pasture spraying in grassy rural acreage" loading="lazy" />
+              <div class="service-card-image-wrap">
+                <img class="service-image" src="images/elevated-ag-9.jpg" alt="Elevated Ag field setup for pasture spraying in grassy rural acreage" loading="lazy" decoding="async" />
+              </div>
               <div class="service-card-content">
                 <p class="service-kicker">Pasture</p>
                 <h3 class="service-title">Pasture Spraying</h3>
@@ -350,7 +349,9 @@
             </article>
 
             <article class="service-card reveal reveal-delay-3" data-service-index="2">
-              <img class="service-image" src="images/elevated-ag-4.jpg" alt="Agriculture spray drone positioned in front of the Elevated Ag founders" loading="lazy" />
+              <div class="service-card-image-wrap">
+                <img class="service-image" src="images/elevated-ag-4.jpg" alt="Agriculture spray drone positioned in front of the Elevated Ag founders" loading="lazy" decoding="async" />
+              </div>
               <div class="service-card-content">
                 <p class="service-kicker">Row-Crop</p>
                 <h3 class="service-title">Row-Crop Spraying</h3>
@@ -360,7 +361,9 @@
             </article>
 
             <article class="service-card reveal reveal-delay-1" data-service-index="3">
-              <img class="service-image" src="images/elevated-ag-thermal-2.jpg" alt="Elevated Ag thermal deer recovery support in wooded Alabama terrain" loading="lazy" />
+              <div class="service-card-image-wrap">
+                <img class="service-image" src="images/elevated-ag-recovery-4.jpg" alt="Aerial recovery view of a deer located in Alabama field cover" loading="lazy" decoding="async" />
+              </div>
               <div class="service-card-content">
                 <p class="service-kicker">Thermal</p>
                 <h3 class="service-title">Thermal Deer Recovery</h3>
@@ -371,7 +374,9 @@
             </article>
 
             <article class="service-card reveal reveal-delay-2" data-service-index="4">
-              <img class="service-image" src="images/elevated-ag-thermal-1.jpg" alt="Thermal drone view highlighting deer movement for survey work" loading="lazy" />
+              <div class="service-card-image-wrap">
+                <img class="service-image" src="images/elevated-ag-recovery-3.jpg" alt="Aerial survey view of a deer located during recovery support" loading="lazy" decoding="async" />
+              </div>
               <div class="service-card-content">
                 <p class="service-kicker">Survey</p>
                 <h3 class="service-title">Deer Population Surveys</h3>
@@ -390,39 +395,42 @@
             <div class="technology-story-copy reveal">
               <div class="section-heading technology-story-heading">
                 <p class="eyebrow">Technology</p>
-                <h2>Precision Technology, Built for Working Ground</h2>
+                <h2>Reach the Ground Your Equipment Can’t</h2>
                 <p>
-                  Elevated Ag uses drone application technology to help landowners treat more acreage
-                  with less ground impact, better access, and more efficient coverage across forestry,
-                  pasture, row-crop, and hunting properties.
+                  Elevated Ag runs a purpose-built agricultural spray drone — not a hobbyist rig adapted
+                  for field use. It carries a full chemical tank, flies GPS-guided flight lines, and
+                  delivers consistent coverage across terrain that would stop or slow any ground rig.
                 </p>
               </div>
 
               <div class="technology-story-list">
                 <article class="tech-story-panel reveal reveal-delay-1">
                   <span class="tech-story-index">01</span>
-                  <h3>Reach Ground Equipment Can’t</h3>
+                  <h3>Treat Ground You Couldn’t Before</h3>
                   <p>
-                    Drone application helps treat wet, uneven, wooded, or hard-to-access areas
-                    without relying on heavy ground equipment.
+                    Wet bottoms, steep slopes, cutover timber, and waterlogged fields — areas where
+                    tractors sink and boom sprayers can’t safely operate are exactly where drone
+                    application makes the most difference.
                   </p>
                 </article>
 
                 <article class="tech-story-panel reveal reveal-delay-2">
                   <span class="tech-story-index">02</span>
-                  <h3>Cover More Acreage with Less Impact</h3>
+                  <h3>Hit the Window, Not Just the Field</h3>
                   <p>
-                    Targeted aerial application can reduce disruption to land, crops, pastures,
-                    and timber while improving efficiency during important treatment windows.
+                    Treatment windows are short. Drone application moves fast — no equipment
+                    convoy, no soil compaction, no waiting for fields to dry enough to run.
+                    We can be on the ground and flying the same day a window opens.
                   </p>
                 </article>
 
                 <article class="tech-story-panel reveal reveal-delay-3">
                   <span class="tech-story-index">03</span>
-                  <h3>Built for Alabama Field Conditions</h3>
+                  <h3>Purpose-Built for Southern Land</h3>
                   <p>
-                    From forestry tracts and pastureland to row-crop acreage and hunting properties,
-                    Elevated Ag is built for practical work across real Southern ground.
+                    Alabama timber country, Black Belt pastureland, Delta row-crop fields —
+                    Elevated Ag is built for the terrain types and conditions specific to
+                    working land in this region, not adapted from somewhere else.
                   </p>
                 </article>
               </div>
@@ -432,30 +440,12 @@
               <div class="technology-model-card">
                 <div class="technology-model-glow" aria-hidden="true"></div>
                 <div class="technology-model-frame">
-                  <model-viewer
-                    class="technology-model-viewer"
-                    src="/models/drone.glb"
-                    poster="images/elevated-ag-4.jpg"
-                    alt="3D model of an agricultural drone"
-                    camera-controls
-                    auto-rotate
-                    auto-rotate-delay="0"
-                    rotation-per-second="8deg"
-                    interaction-prompt="none"
-                    shadow-intensity="1"
-                    shadow-softness="0.8"
-                    exposure="1"
-                    environment-image="neutral"
-                    loading="lazy"
-                  ></model-viewer>
-                  <div class="technology-model-fallback" hidden>
-                    <img
-                      src="images/elevated-ag-4.jpg"
-                      alt="Elevated Ag spray drone in front of the founders"
-                      loading="lazy"
-                    />
-                    <p class="technology-model-fallback-message" hidden></p>
-                  </div>
+                  <img
+                    class="technology-static-image"
+                    src="images/elevated-ag-5.jpg"
+                    alt="Elevated Ag spray drone in flight over an Alabama field"
+                    loading="lazy" decoding="async"
+                  />
                 </div>
                 <div class="technology-model-meta">
                   <div>
@@ -473,61 +463,49 @@
         </div>
       </section>
 
-      <section class="section technology-section">
-        <div class="shell">
-          <div class="technology-panel reveal">
-            <div class="technology-media">
-              <img src="images/elevated-ag-3.jpg" alt="Wide field shot of Elevated Ag founders, trailer, and spray drone" loading="lazy" />
+      <section class="section trust-section">
+        <div class="shell trust-shell">
+          <div class="trust-heading reveal">
+            <p class="eyebrow">Built on Experience</p>
+            <h2>Grounded in Alabama Agriculture. Built for Real Field Work.</h2>
+            <p>
+              Elevated Ag is backed by hands-on experience from Alabama Extension, SkyTech Drones,
+              and Hinterland Drones — applied to real agricultural and forestry conditions across the South.
+            </p>
+            <a class="button button-primary trust-cta" href="#contact">Request a Quote</a>
+          </div>
+          <div class="trust-credentials reveal reveal-delay-2">
+            <div class="trust-credential-card">
+              <span class="trust-cred-icon">✦</span>
+              <strong>FAA Part 107 Certified</strong>
+              <p>Both founders hold FAA Remote Pilot Certificates — licensed to fly commercial drone operations under federal regulations.</p>
             </div>
-            <div class="technology-overlay"></div>
-            <div class="technology-content">
-              <p class="eyebrow">Why It Matters</p>
-              <h2>Application Built for Hard-to-Reach Acreage</h2>
-              <p>
-                Drone technology gives landowners a flexible way to treat acreage where traditional equipment
-                can be slow, disruptive, or difficult to operate. From wet fields and uneven terrain to timber
-                tracts and smaller acreage, Elevated Ag helps bring efficient coverage to land that needs practical solutions.
-              </p>
-              <ul class="benefit-list benefit-list-premium">
-                <li>Less ground impact than heavy equipment</li>
-                <li>Better access to wet, uneven, or wooded areas</li>
-                <li>Efficient coverage for smaller or irregular acreage</li>
-                <li>Useful for forestry, pasture, and crop applications</li>
-                <li>Flexible scheduling during key application windows</li>
-              </ul>
+            <div class="trust-credential-card">
+              <span class="trust-cred-icon">✦</span>
+              <strong>Licensed Pesticide Applicators</strong>
+              <p>State-licensed to apply chemical treatments in Alabama — not a hobbyist with a drone, a licensed operator with the paperwork.</p>
             </div>
-            <div class="technology-sidecard">
-              <div class="technology-badge">Built for Real Field Conditions</div>
-              <div class="technology-dots" aria-hidden="true">
-                <span class="is-active"></span>
-                <span></span>
-                <span></span>
-              </div>
+            <div class="trust-credential-card">
+              <span class="trust-cred-icon">✦</span>
+              <strong>Commercially Insured</strong>
+              <p>Fully insured for agricultural drone operations — so your land and our equipment are covered on every job.</p>
+            </div>
+            <div class="trust-credential-card">
+              <span class="trust-cred-icon">✦</span>
+              <strong>Industry-Trained Operators</strong>
+              <p>Trained under Dr. Steve Li at Alabama Extension, Mike Bradford at SkyTech Drones, and the Tatum brothers at Hinterland Drones.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section trust-section">
-        <div class="shell trust-shell">
-          <div class="trust-heading reveal">
-            <p class="eyebrow">Field Confidence</p>
-            <h2>Trusted by Farmers, Landowners, and Ag Professionals</h2>
-            <p>
-              Elevated Ag is built around real field work, practical service, and a clear understanding
-              of how Southern landowners manage acreage.
-            </p>
-          </div>
-          <div class="trust-card reveal reveal-delay-2">
-            <p class="trust-quote">
-              “Built in Auburn, shaped by hands-on experience, and focused on practical results for forestry,
-              pasture, crop ground, and hunting properties.”
-            </p>
-            <div class="trust-meta">
-              <span>Auburn Roots</span>
-              <span>Field-Ready Equipment</span>
-              <span>Seasonal Thermal Support</span>
-            </div>
+      <section class="section testimonial-section">
+        <div class="shell">
+          <div class="testimonial-placeholder reveal">
+            <p class="eyebrow">Client Testimonials</p>
+            <h2>We're Earning Them.</h2>
+            <p class="testimonial-placeholder-text">Elevated Ag launched in May 2026 — we're early in our first season. Reviews are coming as jobs complete. In the meantime, call us and we'll put you in touch with a landowner we've already worked with.</p>
+            <a class="button button-ghost-dark" data-john-phone-link href="tel:+13343337463">Ask for a Reference: <span data-john-phone-text>(334) 333-7463</span></a>
           </div>
         </div>
       </section>
@@ -551,34 +529,34 @@
               <div class="gallery-slider-window">
                 <div class="gallery-slider-track">
                   <figure class="gallery-card gallery-slide is-active" data-gallery-index="0">
-                    <img src="images/elevated-ag-5.jpg" alt="Elevated Ag drone flying above the founders during field operations in Alabama" loading="lazy" />
+                    <img src="images/elevated-ag-5.jpg" alt="Elevated Ag drone flying above the founders during field operations in Alabama" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="1">
-                    <img src="images/elevated-ag-4.jpg" alt="Spray drone in foreground with founders standing behind it" loading="lazy" />
+                    <img src="images/elevated-ag-4.jpg" alt="Spray drone in foreground with founders standing behind it" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="2">
-                    <img src="images/elevated-ag-3.jpg" alt="Wide-angle view of Elevated Ag drone setup in open field" loading="lazy" />
+                    <img src="images/elevated-ag-3.jpg" alt="Wide-angle view of Elevated Ag drone setup in open field" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="3">
-                    <img src="images/elevated-ag-1.jpg" alt="Drone spraying founders portrait beside field trailer" loading="lazy" />
+                    <img src="images/elevated-ag-1.jpg" alt="Drone spraying founders portrait beside field trailer" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="4">
-                    <img src="images/elevated-ag-2.jpg" alt="Founders of Elevated Ag with field rig and tank setup" loading="lazy" />
+                    <img src="images/elevated-ag-2.jpg" alt="Founders of Elevated Ag with field rig and tank setup" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="5">
-                    <img src="images/elevated-ag-6.jpg" alt="Aerial view of Elevated Ag trailer near forestry edge" loading="lazy" />
+                    <img src="images/elevated-ag-6.jpg" alt="Aerial view of Elevated Ag trailer near forestry edge" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="6">
-                    <img src="images/elevated-ag-thermal-2.jpg" alt="Elevated Ag thermal deer recovery image from a field operation" loading="lazy" />
+                    <img src="images/elevated-ag-thermal-2.jpg" alt="Elevated Ag thermal deer recovery image from a field operation" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="7">
-                    <img src="images/elevated-ag-thermal-1.jpg" alt="Thermal drone image showing deer heat signature in wooded cover" loading="lazy" />
+                    <img src="images/elevated-ag-recovery-3.jpg" alt="Aerial recovery survey view of deer located in wooded cover" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="8">
-                    <img src="images/elevated-ag-9.jpg" alt="Drone and trailer positioned for spraying support on agricultural land" loading="lazy" />
+                    <img src="images/elevated-ag-recovery-3.jpg" alt="Deer recovery image showing a located deer in wooded cover" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="9">
-                    <img src="images/elevated-ag-10.jpg" alt="Elevated Ag founders portrait in front of field trailer and equipment" loading="lazy" />
+                    <img src="images/elevated-ag-10.jpg" alt="Elevated Ag founders portrait in front of field trailer and equipment" loading="lazy" decoding="async" />
                   </figure>
                 </div>
               </div>
@@ -835,8 +813,24 @@
                 <textarea name="message" rows="6" placeholder="Share acreage, land type, timing, and anything else that would help us understand the job."></textarea>
               </label>
               <button class="button button-primary" type="submit">Submit Quote Request</button>
-              <p class="form-note" id="form-note" aria-live="polite">After you submit the form, we’ll review the details and follow up as soon as possible.</p>
+              <p class="form-note" id="form-note" aria-live="polite">We respond to every quote request within one business day — usually the same afternoon.</p>
             </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section final-cta-section">
+        <div class="final-cta-media">
+          <img src="images/elevated-ag-3.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        </div>
+        <div class="final-cta-overlay" aria-hidden="true"></div>
+        <div class="shell final-cta-shell reveal">
+          <p class="eyebrow">Ready to Elevate Your Operation?</p>
+          <h2 class="final-cta-headline">Your Land Deserves Precision Treatment</h2>
+          <p class="final-cta-sub">From forestry tracts to pastureland — Elevated Ag brings modern drone technology to real Southern ground.</p>
+          <div class="final-cta-actions">
+            <a class="button button-primary" href="#contact">Request a Quote</a>
+            <a class="button button-ghost-dark" data-john-phone-link href="tel:+13343337463">Call Us</a>
           </div>
         </div>
       </section>
@@ -845,7 +839,7 @@
     <footer class="site-footer">
       <div class="shell footer-grid">
         <div class="footer-brand">
-          <img class="footer-logo" src="images/elevated-ag-logo.png" alt="Elevated Ag Drone Services logo" />
+          <img class="footer-logo" src="images/elevated-ag-logo.png" alt="Elevated Ag Drone Services logo" loading="lazy" decoding="async" />
           <p class="footer-company">Elevated Ag</p>
           <p>Auburn, Alabama</p>
           <p>Forestry | Pasture | Row-Crop | Thermal Services</p>
