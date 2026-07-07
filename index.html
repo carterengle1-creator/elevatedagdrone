@@ -187,8 +187,8 @@
           <aside class="hero-photo-card reveal reveal-delay-3" aria-label="Elevated Ag founders John Hixon and Carter Engle with their spray drone">
             <div class="hero-photo-frame">
               <img
-                src="images/elevated-ag-4.jpg"
-                alt="John Hixon and Carter Engle, founders of Elevated Ag, with their agricultural spray drone in the field"
+                src="images/ea-founders-controller.jpg"
+                alt="John Hixon and Carter Engle checking the flight controller while their spray drone hovers behind them"
                 loading="eager"
               />
             </div>
@@ -225,8 +225,8 @@
         <div class="shell about-shell">
           <div class="about-photo reveal">
             <img
-              src="images/elevated-ag-3.jpg"
-              alt="John Hixon and Carter Engle, founders of Elevated Ag, with their spray drone and trailer set up in an Alabama field"
+              src="images/ea-founders-pad.jpg"
+              alt="John Hixon and Carter Engle on their launch platform with the spray drone hovering overhead"
               loading="lazy" decoding="async"
             />
           </div>
@@ -442,8 +442,8 @@
                 <div class="technology-model-frame">
                   <img
                     class="technology-static-image"
-                    src="images/elevated-ag-5.jpg"
-                    alt="Elevated Ag spray drone in flight over an Alabama field"
+                    src="images/ea-drone-hover.jpg"
+                    alt="Elevated Ag agricultural spray drone hovering above the launch platform"
                     loading="lazy" decoding="async"
                   />
                 </div>
@@ -499,13 +499,69 @@
         </div>
       </section>
 
-      <section class="section testimonial-section">
-        <div class="shell">
+      <section class="section testimonial-section" id="reviews">
+        <div class="shell testimonial-shell">
           <div class="testimonial-placeholder reveal">
-            <p class="eyebrow">Client Testimonials</p>
+            <p class="eyebrow">Client Reviews</p>
             <h2>We're Earning Them.</h2>
             <p class="testimonial-placeholder-text">Elevated Ag launched in May 2026 — we're early in our first season. Reviews are coming as jobs complete. In the meantime, call us and we'll put you in touch with a landowner we've already worked with.</p>
             <a class="button button-ghost-dark" data-john-phone-link href="tel:+13343337463">Ask for a Reference: <span data-john-phone-text>(334) 333-7463</span></a>
+          </div>
+
+          <div class="review-form-panel reveal reveal-delay-2">
+            <div class="review-form-head">
+              <h3>Worked With Us? Leave a Review.</h3>
+              <p>Your word carries more weight than anything we could say about ourselves.</p>
+            </div>
+            <form class="review-form" name="review" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?reviewed=true#reviews">
+              <input type="hidden" name="form-name" value="review" />
+              <p class="hidden-field">
+                <label>
+                  Don’t fill this out if you're human:
+                  <input name="bot-field" />
+                </label>
+              </p>
+              <div class="field-row">
+                <label>
+                  Name
+                  <input type="text" name="name" autocomplete="name" required />
+                </label>
+                <label>
+                  Town / County
+                  <input type="text" name="location" autocomplete="address-level2" />
+                </label>
+              </div>
+              <div class="field-row">
+                <label>
+                  Service You Used
+                  <select name="service" required>
+                    <option value="">Select a service</option>
+                    <option>Forestry Spraying</option>
+                    <option>Pasture Spraying</option>
+                    <option>Row-Crop Spraying</option>
+                    <option>Thermal Deer Recovery</option>
+                    <option>Deer Population Survey</option>
+                  </select>
+                </label>
+                <label>
+                  Rating
+                  <select name="rating" required>
+                    <option value="">Select a rating</option>
+                    <option value="5">★★★★★ — Excellent</option>
+                    <option value="4">★★★★ — Good</option>
+                    <option value="3">★★★ — Fair</option>
+                    <option value="2">★★ — Poor</option>
+                    <option value="1">★ — Bad</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Your Review
+                <textarea name="message" rows="4" required placeholder="How did the job go? What was the land like, and did we deliver?"></textarea>
+              </label>
+              <button class="button button-primary" type="submit">Submit Review</button>
+              <p class="form-note">Reviews are published to the site after we verify the job.</p>
+            </form>
           </div>
         </div>
       </section>
@@ -529,19 +585,19 @@
               <div class="gallery-slider-window">
                 <div class="gallery-slider-track">
                   <figure class="gallery-card gallery-slide is-active" data-gallery-index="0">
-                    <img src="images/elevated-ag-5.jpg" alt="Elevated Ag drone flying above the founders during field operations in Alabama" loading="lazy" decoding="async" />
+                    <img src="images/ea-pad-flight-1.jpg" alt="John and Carter flying the spray drone from their launch platform under an Alabama sky" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="1">
-                    <img src="images/elevated-ag-4.jpg" alt="Spray drone in foreground with founders standing behind it" loading="lazy" decoding="async" />
+                    <img src="images/ea-field-flight.jpg" alt="Spray drone in flight over a row-crop field with the founders at the controls" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="2">
-                    <img src="images/elevated-ag-3.jpg" alt="Wide-angle view of Elevated Ag drone setup in open field" loading="lazy" decoding="async" />
+                    <img src="images/ea-rig-wide-1.jpg" alt="Wide view of the Elevated Ag trailer rig with the drone climbing overhead" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="3">
-                    <img src="images/elevated-ag-1.jpg" alt="Drone spraying founders portrait beside field trailer" loading="lazy" decoding="async" />
+                    <img src="images/ea-drone-ground.jpg" alt="The agricultural spray drone staged on the ground before takeoff" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="4">
-                    <img src="images/elevated-ag-2.jpg" alt="Founders of Elevated Ag with field rig and tank setup" loading="lazy" decoding="async" />
+                    <img src="images/ea-sunset-flight.jpg" alt="John and Carter flying the drone at sunset over green pasture" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="5">
                     <img src="images/elevated-ag-6.jpg" alt="Aerial view of Elevated Ag trailer near forestry edge" loading="lazy" decoding="async" />
@@ -550,10 +606,10 @@
                     <img src="images/elevated-ag-thermal-2.jpg" alt="Elevated Ag thermal deer recovery image from a field operation" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="7">
-                    <img src="images/elevated-ag-recovery-3.jpg" alt="Aerial recovery survey view of deer located in wooded cover" loading="lazy" decoding="async" />
+                    <img src="images/elevated-ag-recovery-4.jpg" alt="Aerial recovery survey view of deer located in wooded cover" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="8">
-                    <img src="images/elevated-ag-recovery-3.jpg" alt="Deer recovery image showing a located deer in wooded cover" loading="lazy" decoding="async" />
+                    <img src="images/ea-rig-trailer-2.jpg" alt="The full Elevated Ag field rig — trailer, tank, generator, and drone overhead" loading="lazy" decoding="async" />
                   </figure>
                   <figure class="gallery-card gallery-slide" data-gallery-index="9">
                     <img src="images/elevated-ag-10.jpg" alt="Elevated Ag founders portrait in front of field trailer and equipment" loading="lazy" decoding="async" />
@@ -580,6 +636,36 @@
                 <button class="gallery-dot" type="button" data-gallery-dot="8" aria-label="Show gallery image 9" aria-pressed="false"></button>
                 <button class="gallery-dot" type="button" data-gallery-dot="9" aria-label="Show gallery image 10" aria-pressed="false"></button>
               </div>
+            </div>
+          </div>
+
+          <div class="video-strip reveal" aria-label="Elevated Ag field videos">
+            <div class="video-strip-heading">
+              <h3>Watch the Work</h3>
+              <p>Short clips straight from the field — no edits, no music, just the drone doing its job.</p>
+            </div>
+            <div class="video-strip-grid">
+              <figure class="video-card">
+                <video controls preload="none" playsinline poster="images/ea-flight-1-poster.jpg" width="720" height="1280">
+                  <source src="videos/ea-flight-1.mp4" type="video/mp4" />
+                  Your browser can’t play this video.
+                </video>
+                <figcaption>Spray run in progress</figcaption>
+              </figure>
+              <figure class="video-card">
+                <video controls preload="none" playsinline poster="images/ea-flight-2-poster.jpg" width="720" height="1280">
+                  <source src="videos/ea-flight-2.mp4" type="video/mp4" />
+                  Your browser can’t play this video.
+                </video>
+                <figcaption>Low pass over working ground</figcaption>
+              </figure>
+              <figure class="video-card">
+                <video controls preload="none" playsinline poster="images/ea-flight-3-poster.jpg" width="720" height="1280">
+                  <source src="videos/ea-flight-3.mp4" type="video/mp4" />
+                  Your browser can’t play this video.
+                </video>
+                <figcaption>Field application flight</figcaption>
+              </figure>
             </div>
           </div>
 
