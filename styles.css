@@ -2099,6 +2099,11 @@ h3 {
   font-weight: 700;
 }
 
+.form-note.is-error {
+  color: #b3261e;
+  font-weight: 700;
+}
+
 .quote-form button[disabled] {
   opacity: 0.88;
   cursor: wait;

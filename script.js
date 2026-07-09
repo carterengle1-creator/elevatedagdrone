@@ -661,24 +661,55 @@ if (faqItems.length) {
 
 if (quoteForm && submitButton) {
   const submitButtonLabel = submitButton.textContent;
-  const submitted = new URLSearchParams(window.location.search).get("submitted");
+  const defaultNote = quoteFormNote?.textContent ?? "";
 
-  if (submitted === "true" && quoteFormNote) {
-    quoteFormNote.textContent =
-      "Thank you. Your quote request has been sent, and we’ll follow up as soon as possible.";
-    quoteFormNote.classList.add("is-success");
-    quoteForm.reset();
-  }
+  quoteForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  quoteForm.addEventListener("submit", () => {
     submitButton.disabled = true;
     submitButton.textContent = "Sending Request...";
     submitButton.setAttribute("aria-busy", "true");
+
+    try {
+      const response = await fetch(quoteForm.action, {
+        method: "POST",
+        body: new FormData(quoteForm),
+        headers: { Accept: "application/json" },
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
+
+      if (quoteFormNote) {
+        quoteFormNote.textContent =
+          "Thank you. Your quote request has been sent, and we’ll follow up as soon as possible.";
+        quoteFormNote.classList.remove("is-error");
+        quoteFormNote.classList.add("is-success");
+      }
+      quoteForm.reset();
+      submitButton.textContent = "Request Sent";
+    } catch (error) {
+      if (quoteFormNote) {
+        quoteFormNote.textContent =
+          "Something went wrong sending your request. Please call or email us directly.";
+        quoteFormNote.classList.remove("is-success");
+        quoteFormNote.classList.add("is-error");
+      }
+      submitButton.disabled = false;
+      submitButton.textContent = submitButtonLabel;
+      submitButton.removeAttribute("aria-busy");
+      return;
+    }
 
     window.setTimeout(() => {
       submitButton.disabled = false;
       submitButton.textContent = submitButtonLabel;
       submitButton.removeAttribute("aria-busy");
-    }, 6000);
+      if (quoteFormNote) {
+        quoteFormNote.textContent = defaultNote;
+        quoteFormNote.classList.remove("is-success");
+      }
+    }, 8000);
   });
 }
