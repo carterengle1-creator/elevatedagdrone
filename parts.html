@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agras Drone Parts & Accessories | Elevated Ag, Auburn AL</title>
+    <meta name="description" content="DJI Agras T100, T60X, T50, T40 and T30 replacement parts, batteries, chargers and accessories from Elevated Ag in Auburn, Alabama." />
+    <meta name="theme-color" content="#0d0f0b" />
+    <meta property="og:title" content="Agras Drone Parts & Accessories | Elevated Ag, Auburn AL" />
+    <meta property="og:description" content="DJI Agras T100, T60X, T50, T40 and T30 replacement parts, batteries, chargers and accessories from Elevated Ag in Auburn, Alabama." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="images/elevated-ag-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="shop.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav-shell">
+        <a class="brand" href="index.html" aria-label="Elevated Ag home">
+          <img class="brand-logo" src="images/elevated-ag-logo.png" alt="Elevated Ag Drone Services logo" />
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <div class="site-nav-links">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#services">Services</a>
+            <a href="drones.html">Drones</a>
+            <a href="parts.html" aria-current="page">Parts</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+          <div class="site-nav-actions">
+            <a class="button button-ghost nav-call" href="tel:+12053322810">(205) 332-2810</a>
+            <a class="button button-primary nav-cta" href="index.html#contact">Request a Quote</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="shell">
+          <p class="eyebrow">Parts &amp; Accessories</p>
+          <h1>Keep Your Drone in the Air</h1>
+          <p class="page-hero-lead">
+            Replacement parts, batteries, chargers and accessories for DJI Agras T100, T60X, T50, T40 and T30
+            spray drones, plus enterprise gear. Search by part name or DJI part number.
+          </p>
+          <div class="page-hero-meta">
+            <a class="button button-primary" href="tel:+12053322810">Call (205) 332-2810</a>
+            <a class="button button-light-outline" href="drones.html">Shop Drones</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog">
+        <div class="shell">
+          <div class="catalog-toolbar">
+            <div class="catalog-row">
+              <input class="catalog-search" id="part-search" type="search" placeholder="Search parts, e.g. propeller, ESC, YC.JG.ZS001965" aria-label="Search parts" />
+              <select class="catalog-select" id="part-sort" aria-label="Sort parts">
+                <option value="default">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="az">Name: A to Z</option>
+              </select>
+            </div>
+            <div class="catalog-row" id="model-filters">
+              <span class="chip-label">Aircraft</span>
+              <button class="chip" type="button" data-model="all" aria-pressed="true">All</button>
+              <button class="chip" type="button" data-model="T100" aria-pressed="false">T100</button>
+              <button class="chip" type="button" data-model="T60X" aria-pressed="false">T60X</button>
+              <button class="chip" type="button" data-model="T50" aria-pressed="false">T50</button>
+              <button class="chip" type="button" data-model="T40" aria-pressed="false">T40</button>
+              <button class="chip" type="button" data-model="T30" aria-pressed="false">T30</button>
+              <button class="chip" type="button" data-model="ENT" aria-pressed="false">Enterprise</button>
+            </div>
+            <div class="catalog-row" id="type-filters">
+              <span class="chip-label">Type</span>
+              <button class="chip" type="button" data-type="all" aria-pressed="true">All</button>
+              <button class="chip" type="button" data-type="part" aria-pressed="false">Parts</button>
+              <button class="chip" type="button" data-type="acc" aria-pressed="false">Accessories &amp; Batteries</button>
+            </div>
+          </div>
+
+          <p class="catalog-status" id="catalog-status" aria-live="polite">Loading parts catalog...</p>
+          <div class="parts-grid" id="parts-grid"></div>
+          <div class="catalog-more" id="catalog-more" hidden>
+            <button class="button button-light-outline" type="button" id="load-more">Show More</button>
+          </div>
+
+          <p class="catalog-note">
+            Prices in USD and subject to change. Shipping and sales tax calculated at order. Don't see what you need?
+            Call <a class="text-link" href="tel:+12053322810">(205) 332-2810</a> and we'll track it down.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <img class="footer-logo" src="images/elevated-ag-logo.png" alt="Elevated Ag Drone Services logo" loading="lazy" decoding="async" />
+          <p class="footer-company">Elevated Ag</p>
+          <p>Auburn, Alabama</p>
+          <p>Drone Services | Drone Sales | Parts</p>
+          <p class="footer-serving">Authorized reseller for Accurate Ag Drones.</p>
+          <p class="footer-tagline">Built for the land. Powered by precision.</p>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <a href="index.html#home">Home</a>
+          <a href="index.html#services">Services</a>
+          <a href="drones.html">Drones</a>
+          <a href="parts.html">Parts</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="footer-contact">
+          <h3>Contact</h3>
+          <p><span>Email</span><a data-email-link data-email-text href="mailto:elevatedag2@gmail.com">elevatedag2@gmail.com</a></p>
+          <p><span>Carter</span><a href="tel:+12053322810">(205) 332-2810</a></p>
+          <p><span>John</span><a href="tel:+13343337463">(334) 333-7463</a></p>
+          <p><span>Instagram</span><a href="https://www.instagram.com/elevated_ag/" target="_blank" rel="noopener noreferrer">@elevated_ag</a></p>
+          <p><span>Location</span>Auburn, Alabama</p>
+        </div>
+      </div>
+    </footer>
+
+    <a class="mobile-call-cta" href="tel:+12053322810" aria-label="Call Carter Engle">Call Carter Engle</a>
+
+    <script src="script.js"></script>
+    <script>
+      (function () {
+        var STORE = "https://accurateagdrones.com";
+        var EMAIL = "elevatedag2@gmail.com";
+        var PHONE = "(205) 332-2810";
+        var TEL = "tel:+12053322810";
+        var PAGE = 48;
+
+        var grid = document.getElementById("parts-grid");
+        var status = document.getElementById("catalog-status");
+        var more = document.getElementById("catalog-more");
+        var moreBtn = document.getElementById("load-more");
+        var search = document.getElementById("part-search");
+        var sort = document.getElementById("part-sort");
+
+        var items = [];
+        var state = { model: "all", type: "all", q: "", sort: "default", shown: PAGE };
+
+        var TAGS = {
+          "t100 parts": "T100", "t100 accessories": "T100", "t60x": "T60X", "t60x parts": "T60X",
+          "t50 parts": "T50", "t40 parts": "T40", "t30 parts": "T30", "m400": "ENT",
+          "payloads": "ENT", "blue uas": "ENT", "enterprise": "ENT"
+        };
+
+        function modelsFor(p) {
+          var set = {};
+          (p.tags || []).forEach(function (t) {
+            var m = TAGS[String(t).toLowerCase()];
+            if (m) set[m] = true;
+          });
+          var title = p.title.toUpperCase();
+          ["T100", "T60X", "T50", "T40", "T30"].forEach(function (m) {
+            if (title.indexOf(m) !== -1) set[m] = true;
+          });
+          if (/MATRICE|MAVIC|M4T|M4E|M400|INSPIRED|SENTERA|D-RTK|LKTOP|AL1|AS1|TB100/.test(title) && !set.T100 && !set.T50 && !set.T40 && !set.T30 && !set.T60X) set.ENT = true;
+          return ["T100", "T60X", "T50", "T40", "T30", "ENT"].filter(function (m) { return set[m]; });
+        }
+
+        function fetchAll(collection) {
+          var out = [];
+          function page(n) {
+            return fetch(STORE + "/collections/" + collection + "/products.json?limit=250&page=" + n)
+              .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+              .then(function (j) {
+                out = out.concat(j.products || []);
+                if (j.products && j.products.length === 250 && n < 8) return page(n + 1);
+                return out;
+              });
+          }
+          return page(1);
+        }
+
+        function money(n) {
+          return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+
+        function normalize(p, type) {
+          var variants = p.variants || [];
+          var prices = variants.map(function (v) { return parseFloat(v.price); }).filter(function (n) { return !isNaN(n); });
+          var parts = p.title.split("|").map(function (s) { return s.trim(); });
+          var img = p.images && p.images[0] ? p.images[0].src : "";
+          return {
+            title: parts[0],
+            sku: parts.length > 1 ? parts[parts.length - 1] : (variants[0] && variants[0].sku) || "",
+            price: prices.length ? Math.min.apply(null, prices) : 0,
+            from: prices.length > 1 && Math.min.apply(null, prices) !== Math.max.apply(null, prices),
+            inStock: variants.some(function (v) { return v.available; }),
+            img: img ? img + (img.indexOf("?") === -1 ? "?" : "&") + "width=400" : "",
+            models: modelsFor(p),
+            type: type
+          };
+        }
+
+        function filtered() {
+          var q = state.q.toLowerCase();
+          var list = items.filter(function (it) {
+            if (state.type !== "all" && it.type !== state.type) return false;
+            if (state.model !== "all" && it.models.indexOf(state.model) === -1) return false;
+            if (q && (it.title + " " + it.sku).toLowerCase().indexOf(q) === -1) return false;
+            return true;
+          });
+          if (state.sort === "low") list.sort(function (a, b) { return a.price - b.price; });
+          if (state.sort === "high") list.sort(function (a, b) { return b.price - a.price; });
+          if (state.sort === "az") list.sort(function (a, b) { return a.title.localeCompare(b.title); });
+          return list;
+        }
+
+        function orderHref(it) {
+          var subject = "Parts order: " + it.title;
+          var body = "Hi Carter,\n\nI'd like to order:\n" + it.title + (it.sku ? " (" + it.sku + ")" : "") +
+            "\nListed price: " + money(it.price) + "\nQuantity: \n\nName:\nPhone:\nShipping address:\n";
+          return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        }
+
+        function card(it) {
+          var models = it.models.map(function (m) { return m === "ENT" ? "Enterprise" : m; }).join(" · ");
+          return '<article class="part-card">' +
+            '<div class="part-media">' + (it.img ? '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async" />' : "") + "</div>" +
+            '<div class="part-body">' +
+              (models ? '<p class="part-models">' + esc(models) + "</p>" : "") +
+              '<h3 class="part-title">' + esc(it.title) + "</h3>" +
+              (it.sku ? '<p class="part-sku">' + esc(it.sku) + "</p>" : "") +
+              '<div class="part-foot"><div>' +
+                '<span class="part-price">' + (it.from ? "From " : "") + money(it.price) + "</span>" +
+                '<span class="part-stock ' + (it.inStock ? "in" : "out") + '">' + (it.inStock ? "In stock" : "Backordered, call for ETA") + "</span>" +
+              "</div>" +
+              '<a class="part-order" href="' + orderHref(it) + '">Order</a>' +
+            "</div></div></article>";
+        }
+
+        function render() {
+          var list = filtered();
+          var slice = list.slice(0, state.shown);
+          grid.innerHTML = slice.map(card).join("");
+          if (!list.length) {
+            grid.innerHTML = '<div class="catalog-empty" style="grid-column:1/-1">No parts match that search. Call <a href="' + TEL + '">' + PHONE + "</a> and we'll find it for you.</div>";
+          }
+          status.textContent = list.length ? "Showing " + slice.length + " of " + list.length + " items" : "";
+          more.hidden = slice.length >= list.length;
+        }
+
+        function setPressed(container, attr, value) {
+          container.querySelectorAll("[" + attr + "]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value));
+          });
+        }
+
+        document.getElementById("model-filters").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-model]");
+          if (!b) return;
+          state.model = b.getAttribute("data-model");
+          state.shown = PAGE;
+          setPressed(this, "data-model", state.model);
+          render();
+        });
+
+        document.getElementById("type-filters").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-type]");
+          if (!b) return;
+          state.type = b.getAttribute("data-type");
+          state.shown = PAGE;
+          setPressed(this, "data-type", state.type);
+          render();
+        });
+
+        var t;
+        search.addEventListener("input", function () {
+          clearTimeout(t);
+          t = setTimeout(function () { state.q = search.value.trim(); state.shown = PAGE; render(); }, 150);
+        });
+
+        sort.addEventListener("change", function () { state.sort = sort.value; render(); });
+        moreBtn.addEventListener("click", function () { state.shown += PAGE; render(); });
+
+        Promise.all([fetchAll("drone-accessories"), fetchAll("drone-parts"), fetchAll("drones").catch(function () { return []; })])
+          .then(function (res) {
+            var droneHandles = {};
+            res[2].forEach(function (p) { droneHandles[p.handle] = true; });
+            var seen = {};
+            function add(list, type) {
+              list.forEach(function (p) {
+                if (seen[p.handle] || droneHandles[p.handle] || /miniature model/i.test(p.title)) return;
+                seen[p.handle] = true;
+                items.push(normalize(p, type));
+              });
+            }
+            add(res[0], "acc");
+            add(res[1], "part");
+            items.sort(function (a, b) { return (b.inStock ? 1 : 0) - (a.inStock ? 1 : 0); });
+            render();
+          })
+          .catch(function () {
+            status.textContent = "";
+            grid.innerHTML = '<div class="catalog-empty" style="grid-column:1/-1">Our parts catalog is temporarily unavailable. Call Carter at <a href="' + TEL + '">' + PHONE + '</a> or email <a href="mailto:' + EMAIL + '">' + EMAIL + "</a> and we'll get you the part you need.</div>";
+          });
+      })();
+    </script>
+  </body>
+</html>
