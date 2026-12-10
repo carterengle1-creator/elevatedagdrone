@@ -63,6 +63,34 @@
         </div>
       </section>
 
+      <section class="deal" id="year-end-deal" aria-labelledby="deal-title" data-deal-ends="2027-01-01T00:00:00-06:00">
+        <div class="shell">
+          <div class="deal-card">
+            <div class="deal-media">
+              <img src="https://cdn.shopify.com/s/files/1/0829/9764/1525/files/Screenshot_2026-02-12_082809.png?width=900" alt="DJI Matrice 4T thermal drone" />
+            </div>
+            <div class="deal-body">
+              <p class="deal-badge">Year-End Deal &middot; Ends Dec 31</p>
+              <h2 id="deal-title">DJI Matrice 4T Hunting &amp; Public Safety Kit</h2>
+              <p class="deal-copy">Thermal and zoom cameras for deer recovery, surveys and search work, packaged with everything you need to fly long nights.</p>
+              <ul class="deal-list">
+                <li>DJI Matrice 4T thermal drone</li>
+                <li>4x flight batteries</li>
+                <li>Spotlight kit</li>
+              </ul>
+              <div class="deal-price">
+                <span class="deal-now">$8,000</span>
+                <span class="deal-was">Regularly <s>$8,999</s></span>
+              </div>
+              <div class="deal-actions">
+                <a class="button button-primary" href="tel:+12053322810">Call to Order: (205) 332-2810</a>
+                <button class="text-link deal-details" type="button" data-deal-open>View details &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
         <section class="drone-group" aria-labelledby="g0">
           <div class="shell">
             <div class="group-heading reveal">
@@ -371,6 +399,12 @@
         var STORE = "https://accurateagdrones.com";
         var catalog = {};
 
+        // Year-end deal: M4T with 4x batteries + spotlight kit for $8,000 through Dec 31, 2026.
+        var DEAL = { handle: "dji-matrice-40", match: /spotlight/i, price: 8000, ends: new Date("2027-01-01T00:00:00-06:00") };
+        var dealActive = new Date() < DEAL.ends;
+        var dealSection = document.getElementById("year-end-deal");
+        if (dealSection && !dealActive) dealSection.remove();
+
         function money(n) {
           return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
@@ -381,10 +415,16 @@
           return (p.variants || []).map(function (v) {
             var price = parseFloat(v.price) || 0;
             var was = parseFloat(v.compare_at_price) || 0;
+            var deal = dealActive && p.handle === DEAL.handle && DEAL.match.test(v.title);
+            if (deal) {
+              was = Math.max(was, price);
+              price = DEAL.price;
+            }
             return {
               title: v.title === "Default Title" ? "Standard package" : v.title,
               price: price,
               was: was > price ? was : 0,
+              deal: deal,
               available: !!v.available
             };
           });
@@ -394,7 +434,7 @@
           var vs = variantsOf(p);
           return '<p class="pd-price-label">' + (vs.length > 1 ? "Packages" : "Price") + "</p>" +
             '<ul class="pd-packages">' + vs.map(function (v) {
-              return "<li><span>" + esc(v.title) + (v.available ? "" : ' <em class="pd-stock out">Backordered</em>') + "</span>" +
+              return "<li" + (v.deal ? ' class="is-deal"' : "") + "><span>" + esc(v.title) + (v.deal ? ' <em class="pd-deal-tag">Year-end deal</em>' : "") + (v.available ? "" : ' <em class="pd-stock out">Backordered</em>') + "</span>" +
                 '<span class="pd-pkg-price">' + (v.was ? "<s>" + money(v.was) + "</s> " : "") + money(v.price) + "</span></li>";
             }).join("") + "</ul>" +
             '<p class="pd-help">Prices in USD. Shipping added at order. Call to order or ask about training and setup.</p>';
@@ -440,6 +480,10 @@
           .catch(function () {});
 
         document.addEventListener("click", function (e) {
+          if (e.target.closest("[data-deal-open]")) {
+            openDrone(document.querySelector('[data-handle="' + DEAL.handle + '"]'));
+            return;
+          }
           var t = e.target.closest("[data-drone-open]");
           if (!t) return;
           openDrone(t.closest("[data-handle]"));
