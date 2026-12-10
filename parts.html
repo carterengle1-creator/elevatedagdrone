@@ -166,6 +166,7 @@
     <a class="mobile-call-cta" href="tel:+12053322810" aria-label="Call Carter Engle">Call Carter Engle</a>
 
     <script src="script.js"></script>
+    <script src="shop.js"></script>
     <script>
       (function () {
         var STORE = "https://accurateagdrones.com";
@@ -235,6 +236,12 @@
           var img = p.images && p.images[0] ? p.images[0].src : "";
           return {
             id: String(p.id),
+            handle: p.handle,
+            images: (p.images || []).map(function (i) { return i.src; }),
+            body: p.body_html || "",
+            variants: variants.map(function (v) {
+              return { id: String(v.id), title: v.title, price: parseFloat(v.price) || 0, available: !!v.available, sku: v.sku || "" };
+            }),
             title: parts[0],
             sku: parts.length > 1 ? parts[parts.length - 1] : (variants[0] && variants[0].sku) || "",
             price: prices.length ? Math.min.apply(null, prices) : 0,
@@ -262,17 +269,21 @@
 
         function card(it) {
           var models = it.models.map(function (m) { return m === "ENT" ? "Enterprise" : m; }).join(" · ");
+          var multi = it.variants.length > 1;
+          var inCart = qtyInCart(it.id);
           return '<article class="part-card">' +
-            '<div class="part-media">' + (it.img ? '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async" />' : "") + "</div>" +
+            '<button class="part-media" type="button" data-open="' + it.id + '" aria-label="View details for ' + esc(it.title) + '">' + (it.img ? '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async" />' : "") + "</button>" +
             '<div class="part-body">' +
               (models ? '<p class="part-models">' + esc(models) + "</p>" : "") +
-              '<h3 class="part-title">' + esc(it.title) + "</h3>" +
+              '<h3 class="part-title"><button type="button" data-open="' + it.id + '">' + esc(it.title) + "</button></h3>" +
               (it.sku ? '<p class="part-sku">' + esc(it.sku) + "</p>" : "") +
               '<div class="part-foot"><div>' +
                 '<span class="part-price">' + (it.from ? "From " : "") + money(it.price) + "</span>" +
                 '<span class="part-stock ' + (it.inStock ? "in" : "out") + '">' + (it.inStock ? "In stock" : "Backordered, call for ETA") + "</span>" +
               "</div>" +
-              '<button class="part-order" type="button" data-add="' + it.id + '">' + (cart[it.id] ? "Added (" + cart[it.id].qty + ")" : "Add to order") + "</button>" +
+              (multi
+                ? '<button class="part-order" type="button" data-open="' + it.id + '">' + (inCart ? "Added (" + inCart + ")" : "Choose option") + "</button>"
+                : '<button class="part-order" type="button" data-add="' + it.id + '">' + (inCart ? "Added (" + inCart + ")" : "Add to order") + "</button>") +
             "</div></div></article>";
         }
 
@@ -341,6 +352,86 @@
           try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
         }
 
+        function qtyInCart(pid) {
+          return Object.keys(cart).reduce(function (n, k) {
+            return n + ((cart[k].pid || cart[k].id) === pid ? cart[k].qty : 0);
+          }, 0);
+        }
+
+        function addToCart(it, variant, qty) {
+          var v = variant || it.variants[0] || { id: it.id, title: "", price: it.price, sku: it.sku };
+          var key = String(v.id);
+          var label = it.title + (v.title && v.title !== "Default Title" ? " (" + v.title + ")" : "");
+          if (cart[key]) cart[key].qty = Math.min(cart[key].qty + qty, 99);
+          else cart[key] = { id: key, pid: it.id, title: label, sku: it.sku || v.sku, price: v.price, qty: Math.min(qty, 99) };
+          saveCart();
+          renderCart();
+          render();
+          fab.classList.remove("is-bump");
+          void fab.offsetWidth;
+          fab.classList.add("is-bump");
+        }
+
+        function findItem(id) {
+          return items.filter(function (x) { return x.id === id; })[0];
+        }
+
+        function openPart(it) {
+          var models = it.models.map(function (m) { return m === "ENT" ? "Enterprise" : m; }).join(" · ");
+          var multi = it.variants.length > 1;
+          var first = it.variants.filter(function (v) { return v.available; })[0] || it.variants[0];
+          var options = multi ? '<label class="pd-field">Option<select data-pd-variant>' + it.variants.map(function (v) {
+            return '<option value="' + v.id + '"' + (v.id === first.id ? " selected" : "") + ">" + esc(v.title) + " - " + money(v.price) + (v.available ? "" : " (backordered)") + "</option>";
+          }).join("") + "</select></label>" : "";
+
+          window.EADSProduct.open({
+            title: it.title,
+            kicker: models || (it.type === "acc" ? "Accessory" : "Part"),
+            sku: it.sku,
+            images: it.images,
+            html: it.body,
+            hash: "item=" + encodeURIComponent(it.handle),
+            metaHTML: '<p class="pd-price" data-pd-price>' + money(first ? first.price : it.price) + "</p>" +
+              '<p class="pd-stock ' + ((first ? first.available : it.inStock) ? "in" : "out") + '" data-pd-stock>' +
+              ((first ? first.available : it.inStock) ? "In stock" : "Backordered, call for ETA") + "</p>",
+            actionsHTML: options +
+              '<div class="pd-buy">' +
+                '<div class="cart-qty pd-qty"><button type="button" data-pd-dec aria-label="Decrease quantity">&minus;</button><span data-pd-qty>1</span><button type="button" data-pd-inc aria-label="Increase quantity">+</button></div>' +
+                '<button class="button button-primary pd-add" type="button" data-pd-add="' + it.id + '">Add to Order</button>' +
+              "</div>" +
+              '<p class="pd-help">Questions about fit? Call <a href="' + TEL + '">' + PHONE + "</a></p>"
+          });
+        }
+
+        document.addEventListener("change", function (e) {
+          if (!e.target.matches("[data-pd-variant]")) return;
+          var btn = document.querySelector("[data-pd-add]");
+          var it = btn && findItem(btn.getAttribute("data-pd-add"));
+          if (!it) return;
+          var v = it.variants.filter(function (x) { return x.id === e.target.value; })[0];
+          if (!v) return;
+          var price = document.querySelector("[data-pd-price]");
+          var stock = document.querySelector("[data-pd-stock]");
+          price.textContent = money(v.price);
+          stock.textContent = v.available ? "In stock" : "Backordered, call for ETA";
+          stock.className = "pd-stock " + (v.available ? "in" : "out");
+        });
+
+        document.addEventListener("click", function (e) {
+          var qtyEl = document.querySelector("[data-pd-qty]");
+          if (e.target.closest("[data-pd-inc]")) qtyEl.textContent = Math.min(+qtyEl.textContent + 1, 99);
+          if (e.target.closest("[data-pd-dec]")) qtyEl.textContent = Math.max(+qtyEl.textContent - 1, 1);
+          var add = e.target.closest("[data-pd-add]");
+          if (!add) return;
+          var it = findItem(add.getAttribute("data-pd-add"));
+          if (!it) return;
+          var sel = document.querySelector("[data-pd-variant]");
+          var v = sel ? it.variants.filter(function (x) { return x.id === sel.value; })[0] : it.variants[0];
+          addToCart(it, v, +qtyEl.textContent || 1);
+          add.textContent = "Added to Order";
+          setTimeout(function () { add.textContent = "Add to Order"; }, 1600);
+        });
+
         function cartLines() {
           return Object.keys(cart).map(function (id) { return cart[id]; });
         }
@@ -394,19 +485,16 @@
         }
 
         grid.addEventListener("click", function (e) {
+          var o = e.target.closest("[data-open]");
+          if (o) {
+            var oi = findItem(o.getAttribute("data-open"));
+            if (oi) openPart(oi);
+            return;
+          }
           var b = e.target.closest("[data-add]");
           if (!b) return;
-          var id = b.getAttribute("data-add");
-          var it = items.filter(function (x) { return x.id === id; })[0];
-          if (!it) return;
-          if (cart[id]) cart[id].qty += 1;
-          else cart[id] = { id: id, title: it.title, sku: it.sku, price: it.price, qty: 1 };
-          saveCart();
-          renderCart();
-          render();
-          fab.classList.remove("is-bump");
-          void fab.offsetWidth;
-          fab.classList.add("is-bump");
+          var it = findItem(b.getAttribute("data-add"));
+          if (it) addToCart(it, it.variants[0], 1);
         });
 
         listEl.addEventListener("click", function (e) {
@@ -488,6 +576,11 @@
             add(res[1], "part");
             items.sort(function (a, b) { return (b.inStock ? 1 : 0) - (a.inStock ? 1 : 0); });
             render();
+            var linked = window.EADSProduct.hashValue("item");
+            if (linked) {
+              var hit = items.filter(function (x) { return x.handle === linked; })[0];
+              if (hit) openPart(hit);
+            }
           })
           .catch(function () {
             status.textContent = "";
