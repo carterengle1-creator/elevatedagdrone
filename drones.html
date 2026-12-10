@@ -397,7 +397,7 @@
               return "<li><span>" + esc(v.title) + (v.available ? "" : ' <em class="pd-stock out">Backordered</em>') + "</span>" +
                 '<span class="pd-pkg-price">' + (v.was ? "<s>" + money(v.was) + "</s> " : "") + money(v.price) + "</span></li>";
             }).join("") + "</ul>" +
-            '<p class="pd-help">Prices in USD. Shipping and sales tax added at order. Call to order or ask about training and setup.</p>';
+            '<p class="pd-help">Prices in USD. Shipping added at order. Call to order or ask about training and setup.</p>';
         }
 
         function openDrone(card) {
