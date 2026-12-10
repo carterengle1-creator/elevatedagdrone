@@ -54,7 +54,7 @@
           <h1>Keep Your Drone in the Air</h1>
           <p class="page-hero-lead">
             Replacement parts, batteries, chargers and accessories for DJI Agras T100, T60X, T50, T40 and T30
-            spray drones, plus enterprise gear. Search by part name or DJI part number.
+            spray drones, plus enterprise gear. Search by part name or DJI part number, build your order list, and send it to us in one request.
           </p>
           <div class="page-hero-meta">
             <a class="button button-primary" href="tel:+12053322810">Call (205) 332-2810</a>
@@ -105,6 +105,33 @@
           </p>
         </div>
       </section>
+      <button class="cart-fab" id="cart-fab" type="button" aria-controls="cart-panel" aria-expanded="false" hidden>
+        Order list <span class="cart-fab-count" id="cart-count">0</span>
+      </button>
+
+      <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+      <aside class="cart-panel" id="cart-panel" aria-label="Order list" aria-hidden="true">
+        <div class="cart-head">
+          <h2>Order list</h2>
+          <button class="cart-close" id="cart-close" type="button" aria-label="Close order list">&times;</button>
+        </div>
+        <div class="cart-body">
+          <ul class="cart-items" id="cart-items"></ul>
+          <div class="cart-total"><span>Estimated subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+          <p class="cart-fine">Shipping and sales tax are added when we confirm your order. Nothing is charged now.</p>
+
+          <form class="cart-form" id="cart-form" action="https://formspree.io/f/mzdllevg" method="POST" novalidate>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="cart-gotcha" aria-hidden="true" />
+            <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+            <label>Phone<input type="tel" name="phone" autocomplete="tel" required /></label>
+            <label>Shipping address<textarea name="shipping_address" rows="2" autocomplete="street-address" required></textarea></label>
+            <label>Notes (optional)<textarea name="notes" rows="2" placeholder="Drone model, serial number, how soon you need it"></textarea></label>
+            <button class="button button-primary cart-submit" type="submit">Send Order Request</button>
+            <p class="cart-note" id="cart-note" aria-live="polite">We'll confirm availability, shipping and your total, usually within one business day.</p>
+          </form>
+        </div>
+      </aside>
     </main>
 
     <footer class="site-footer">
@@ -207,6 +234,7 @@
           var parts = p.title.split("|").map(function (s) { return s.trim(); });
           var img = p.images && p.images[0] ? p.images[0].src : "";
           return {
+            id: String(p.id),
             title: parts[0],
             sku: parts.length > 1 ? parts[parts.length - 1] : (variants[0] && variants[0].sku) || "",
             price: prices.length ? Math.min.apply(null, prices) : 0,
@@ -232,13 +260,6 @@
           return list;
         }
 
-        function orderHref(it) {
-          var subject = "Parts order: " + it.title;
-          var body = "Hi Carter,\n\nI'd like to order:\n" + it.title + (it.sku ? " (" + it.sku + ")" : "") +
-            "\nListed price: " + money(it.price) + "\nQuantity: \n\nName:\nPhone:\nShipping address:\n";
-          return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        }
-
         function card(it) {
           var models = it.models.map(function (m) { return m === "ENT" ? "Enterprise" : m; }).join(" · ");
           return '<article class="part-card">' +
@@ -251,7 +272,7 @@
                 '<span class="part-price">' + (it.from ? "From " : "") + money(it.price) + "</span>" +
                 '<span class="part-stock ' + (it.inStock ? "in" : "out") + '">' + (it.inStock ? "In stock" : "Backordered, call for ETA") + "</span>" +
               "</div>" +
-              '<a class="part-order" href="' + orderHref(it) + '">Order</a>' +
+              '<button class="part-order" type="button" data-add="' + it.id + '">' + (cart[it.id] ? "Added (" + cart[it.id].qty + ")" : "Add to order") + "</button>" +
             "</div></div></article>";
         }
 
@@ -298,6 +319,158 @@
 
         sort.addEventListener("change", function () { state.sort = sort.value; render(); });
         moreBtn.addEventListener("click", function () { state.shown += PAGE; render(); });
+
+
+        // ── Order list (cart) ─────────────────────────────
+        var CART_KEY = "eads-order-list";
+        var cart = {};
+        try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch (e) { cart = {}; }
+
+        var fab = document.getElementById("cart-fab");
+        var countEl = document.getElementById("cart-count");
+        var panel = document.getElementById("cart-panel");
+        var backdrop = document.getElementById("cart-backdrop");
+        var listEl = document.getElementById("cart-items");
+        var subtotalEl = document.getElementById("cart-subtotal");
+        var form = document.getElementById("cart-form");
+        var note = document.getElementById("cart-note");
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var defaultNote = note.textContent;
+
+        function saveCart() {
+          try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+        }
+
+        function cartLines() {
+          return Object.keys(cart).map(function (id) { return cart[id]; });
+        }
+
+        function renderCart() {
+          var lines = cartLines();
+          var count = lines.reduce(function (n, l) { return n + l.qty; }, 0);
+          var subtotal = lines.reduce(function (n, l) { return n + l.qty * l.price; }, 0);
+          countEl.textContent = count;
+          fab.hidden = count === 0 && panel.getAttribute("aria-hidden") === "true";
+          subtotalEl.textContent = money(subtotal);
+          submitBtn.disabled = count === 0;
+          listEl.innerHTML = lines.length ? lines.map(function (l) {
+            return '<li class="cart-item">' +
+              '<div class="cart-item-info"><p class="cart-item-title">' + esc(l.title) + "</p>" +
+              (l.sku ? '<p class="cart-item-sku">' + esc(l.sku) + "</p>" : "") +
+              '<p class="cart-item-price">' + money(l.price) + " each</p></div>" +
+              '<div class="cart-qty">' +
+                '<button type="button" data-dec="' + l.id + '" aria-label="Decrease quantity">&minus;</button>' +
+                "<span>" + l.qty + "</span>" +
+                '<button type="button" data-inc="' + l.id + '" aria-label="Increase quantity">+</button>' +
+              "</div>" +
+              '<button class="cart-remove" type="button" data-remove="' + l.id + '">Remove</button>' +
+            "</li>";
+          }).join("") : '<li class="cart-empty">Your order list is empty. Add parts from the catalog.</li>';
+        }
+
+        function setQty(id, qty) {
+          if (!cart[id]) return;
+          if (qty <= 0) delete cart[id]; else cart[id].qty = Math.min(qty, 99);
+          saveCart();
+          renderCart();
+          render();
+        }
+
+        function openCart() {
+          panel.setAttribute("aria-hidden", "false");
+          panel.classList.add("is-open");
+          backdrop.hidden = false;
+          fab.setAttribute("aria-expanded", "true");
+          document.body.classList.add("cart-open");
+        }
+
+        function closeCart() {
+          panel.setAttribute("aria-hidden", "true");
+          panel.classList.remove("is-open");
+          backdrop.hidden = true;
+          fab.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("cart-open");
+          renderCart();
+        }
+
+        grid.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-add]");
+          if (!b) return;
+          var id = b.getAttribute("data-add");
+          var it = items.filter(function (x) { return x.id === id; })[0];
+          if (!it) return;
+          if (cart[id]) cart[id].qty += 1;
+          else cart[id] = { id: id, title: it.title, sku: it.sku, price: it.price, qty: 1 };
+          saveCart();
+          renderCart();
+          render();
+          fab.classList.remove("is-bump");
+          void fab.offsetWidth;
+          fab.classList.add("is-bump");
+        });
+
+        listEl.addEventListener("click", function (e) {
+          var t = e.target.closest("button");
+          if (!t) return;
+          if (t.dataset.inc) setQty(t.dataset.inc, cart[t.dataset.inc].qty + 1);
+          if (t.dataset.dec) setQty(t.dataset.dec, cart[t.dataset.dec].qty - 1);
+          if (t.dataset.remove) setQty(t.dataset.remove, 0);
+        });
+
+        fab.addEventListener("click", openCart);
+        backdrop.addEventListener("click", closeCart);
+        document.getElementById("cart-close").addEventListener("click", closeCart);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCart(); });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var lines = cartLines();
+          if (!lines.length) return;
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var subtotal = lines.reduce(function (n, l) { return n + l.qty * l.price; }, 0);
+          var orderText = lines.map(function (l) {
+            return l.qty + " x " + l.title + (l.sku ? " (" + l.sku + ")" : "") + " @ " + money(l.price) + " = " + money(l.qty * l.price);
+          }).join("\n");
+
+          var data = new FormData(form);
+          data.append("_subject", "Parts order request (" + lines.length + " items) - Elevated Ag website");
+          data.append("order", orderText);
+          data.append("estimated_subtotal", money(subtotal));
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+          note.classList.remove("is-error");
+
+          fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); })
+            .then(function () {
+              cart = {};
+              saveCart();
+              form.reset();
+              render();
+              renderCart();
+              submitBtn.textContent = "Order Request Sent";
+              note.textContent = "Thanks! Your order request is in. We'll reach out shortly to confirm availability, shipping and your total.";
+              note.classList.add("is-success");
+              setTimeout(function () {
+                submitBtn.textContent = "Send Order Request";
+                note.textContent = defaultNote;
+                note.classList.remove("is-success");
+                renderCart();
+              }, 9000);
+            })
+            .catch(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Send Order Request";
+              note.innerHTML = 'Something went wrong sending your request. Please call <a href="' + TEL + '">' + PHONE + "</a> or email " + EMAIL + ".";
+              note.classList.add("is-error");
+            });
+        });
+
+        renderCart();
 
         Promise.all([fetchAll("drone-accessories"), fetchAll("drone-parts"), fetchAll("drones").catch(function () { return []; })])
           .then(function (res) {
