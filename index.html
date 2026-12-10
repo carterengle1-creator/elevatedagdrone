@@ -32,6 +32,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="shop.css" />
     <script id="localbusiness-schema" type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -221,6 +222,42 @@
           </div>
         </div>
       </section>
+
+      <section class="deal deal-home" id="year-end-deal" aria-labelledby="deal-title">
+        <div class="shell">
+          <div class="deal-card">
+            <div class="deal-media">
+              <img src="https://cdn.shopify.com/s/files/1/0829/9764/1525/files/Screenshot_2026-02-12_082809.png?width=900" alt="DJI Matrice 4T thermal drone" loading="lazy" decoding="async" />
+            </div>
+            <div class="deal-body">
+              <p class="deal-badge">Year-End Deal &middot; Ends Dec 31</p>
+              <h2 id="deal-title">DJI Matrice 4T Hunting &amp; Public Safety Kit</h2>
+              <p class="deal-copy">Thermal and zoom cameras for deer recovery, surveys and search work, packaged with everything you need to fly long nights.</p>
+              <ul class="deal-list">
+                <li>DJI Matrice 4T thermal drone</li>
+                <li>4x flight batteries</li>
+                <li>Spotlight kit</li>
+              </ul>
+              <div class="deal-price">
+                <span class="deal-now">$8,000</span>
+                <span class="deal-was">Regularly <s>$8,999</s></span>
+              </div>
+              <div class="deal-actions">
+                <a class="button button-primary" href="tel:+12053322810">Call to Order: (205) 332-2810</a>
+                <a class="text-link" href="drones.html#drone=dji-matrice-40">View details &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script>
+        (function () {
+          if (new Date() >= new Date("2027-01-01T00:00:00-06:00")) {
+            var d = document.getElementById("year-end-deal");
+            if (d) d.remove();
+          }
+        })();
+      </script>
 
       <section class="section about-section" id="about">
         <div class="shell about-shell">
