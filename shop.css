@@ -1239,3 +1239,5 @@ button.deal-details {
   .deal-media { min-height: 240px; }
   .deal-body { padding: 1.6rem; }
 }
+
+.deal-home { padding: 4rem 0 0; }
